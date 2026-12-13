@@ -31,6 +31,7 @@ h1 span{color:var(--tx2)}
 .contador{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
 .contador b{font-weight:400;font-size:clamp(56px,6vw,84px);letter-spacing:-.04em;line-height:1;color:var(--tx)}
 .contador i{font-style:normal;color:var(--tx2);font-size:20px}
+.contador small{display:none}
 .info{border:1px solid var(--ln);background:var(--card);border-radius:22px;padding:20px 22px;display:grid;gap:8px;min-height:132px}
 .info .k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
 .info .fr{font-size:22px;line-height:1.2;letter-spacing:-.02em}
@@ -198,17 +199,33 @@ h1 span{color:var(--tx2)}
   .filtros{gap:6px}
   .filtros button{padding:0 11px;font-size:12px;height:34px}
 }
+/* celular: a própria tela é o app e os controles ficam numa barra fixa embaixo (nada de rolar a página) */
 @media (max-width:760px){
-  .wrap{grid-template-columns:1fr;justify-items:center;gap:28px}
-  .palco{order:-1}
-  .painel{width:min(560px,100%)}
-  h1{font-size:30px}
-  .contador b{font-size:56px}
-}
-@media (max-width:520px){
-  .wrap{padding-top:16px}
-  .bt{height:48px;padding:0 16px}
-  .controles .bt.txt span{display:none}
+  html,body{height:100%;overflow:hidden}
+  .wrap{display:block;min-height:0;padding:0}
+  .palco{display:block}
+  .fone-box{width:100vw;height:calc(var(--th)*1px*var(--s))}
+  .fone{width:390px;height:calc(var(--th)*1px)}
+  .corpo{padding:0;border-radius:0;box-shadow:none;background:none}
+  .corpo::after,.bot,.ilha,.status,.reflexo{display:none}
+  .tela{height:calc(var(--th)*1px);border-radius:0}
+  .topo{padding-top:18px}
+  .painel{position:fixed;left:0;right:0;bottom:0;z-index:20;display:grid;grid-template-columns:48px 1fr 48px;
+    grid-template-areas:"fil fil fil" "ant cnt prox";align-items:center;gap:10px 10px;
+    padding:12px 12px calc(12px + env(safe-area-inset-bottom));background:rgba(10,13,10,.96);
+    border-top:1px solid var(--ln);box-shadow:0 -20px 40px -10px rgba(0,0,0,.6)}
+  .painel > div:first-child,.ver-tour,.info,.tiras,.rodape{display:none}
+  .controles{display:contents}
+  #ant{grid-area:ant;width:48px;height:48px;padding:0}
+  #prox{grid-area:prox;width:48px;height:48px;min-width:0;padding:0;font-size:0;gap:0}
+  .contador{grid-area:cnt;justify-content:center;flex-wrap:wrap;gap:0 8px;text-align:center}
+  .contador b{font-size:26px}
+  .contador i{font-size:14px}
+  .contador small{display:block;flex-basis:100%;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--g)}
+  .filtros{grid-area:fil;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -12px;padding:0 12px;
+    mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 24px),transparent)}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtros button{flex:none}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -225,7 +242,7 @@ h1 span{color:var(--tx2)}
 
     <button class="ver-tour" id="ver-tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1" stroke-linecap="round"/></svg>Ver o tutorial</button>
 
-    <div class="contador" aria-live="polite"><b id="num">001</b><i>/ <span id="tot">130</span></i></div>
+    <div class="contador" aria-live="polite"><b id="num">001</b><i>/ <span id="tot">130</span></i><small id="cset"></small></div>
 
     <div class="info" id="info">
       <p class="k" id="ik"></p>
@@ -392,7 +409,7 @@ function texto(i) {
   const b = B[i], inf = $('info');
   $('num').textContent = pad(i + 1);
   $('ik').textContent = b[0]; $('ifr').textContent = b[1]; $('icta').textContent = b[2] + ' →';
-  $('inome').textContent = setor(i) + ' · ' + b[3];
+  $('inome').textContent = setor(i) + ' · ' + b[3]; $('cset').textContent = setor(i);
   inf.classList.remove('troca'); void inf.offsetWidth; inf.classList.add('troca');
   $('pagn').textContent = (lista.indexOf(i) + 1) + ' / ' + lista.length;
   document.querySelectorAll('#tiras button[aria-current]').forEach(t => t.removeAttribute('aria-current'));
@@ -465,6 +482,7 @@ $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   filtro = +b.dataset.l;
   $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const fl = $('filtros'); fl.scrollTo({ left: b.offsetLeft - (fl.clientWidth - b.offsetWidth) / 2, behavior: reduz ? 'auto' : 'smooth' });
   lista = B.map((_, i) => i).filter(i => !filtro || SET[i] === filtro);
   document.querySelectorAll('#tiras button').forEach(t => t.hidden = filtro && +t.dataset.l !== filtro);
   $('tiras').scrollLeft = 0;
@@ -476,10 +494,14 @@ let rq = 0;
 function escala() {
   cancelAnimationFrame(rq);
   rq = requestAnimationFrame(() => {
-    const lado = innerWidth > 760;                   // painel e celular lado a lado
-    const s = lado ? Math.min(1, (innerHeight - 64) / 868, (innerWidth - 300 - 48 - 64) / 414)
-                   : Math.min(1, (innerHeight - 120) / 868, (innerWidth - 32) / 414);
-    document.documentElement.style.setProperty('--s', Math.max(.55, s).toFixed(3));
+    const raiz = document.documentElement.style;
+    if (innerWidth <= 760) {                         // celular: a tela do app é a própria tela
+      const s = innerWidth / 390, dock = document.querySelector('.painel').offsetHeight;
+      raiz.setProperty('--s', s.toFixed(4)); raiz.setProperty('--th', Math.round((innerHeight - dock) / s));
+      return;
+    }
+    const s = Math.min(1, (innerHeight - 64) / 868, (innerWidth - 300 - 48 - 64) / 414);
+    raiz.setProperty('--s', Math.max(.55, s).toFixed(3));
   });
 }
 addEventListener('resize', escala); escala();
