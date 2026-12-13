@@ -173,6 +173,26 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 .zoom .fecha{position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px)}
 .vitrine .sl{cursor:zoom-in}
 .vitrine.arrasta .sl{cursor:grabbing}
+/* instrução de entrada */
+.guia{margin:auto;border:1px solid var(--ln);border-radius:28px;padding:0;width:min(560px,calc(100% - 32px));
+  background:linear-gradient(180deg,#111611,#0B0E0B);color:var(--tx);box-shadow:0 40px 120px -20px rgba(0,0,0,.8),0 0 0 1px rgba(24,255,0,.06)}
+.guia::backdrop{background:rgba(4,7,4,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.guia[open]{animation:amplia .55s var(--ease) both}
+.guia .in{padding:clamp(24px,4vw,36px);display:grid;gap:22px;
+  background:radial-gradient(70% 60% at 100% 0%,rgba(24,255,0,.07),transparent 70%)}
+.guia h2{font-weight:400;font-size:clamp(26px,3vw,34px);line-height:1.1;letter-spacing:-.03em}
+.guia h2 span{color:var(--tx2)}
+.guia ol{list-style:none;padding:0;display:grid;gap:10px;counter-reset:p}
+.guia li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:center;padding:12px 14px;border:1px solid var(--ln);border-radius:18px;background:var(--card)}
+.guia li i{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;background:rgba(24,255,0,.08);color:var(--g)}
+.guia li i svg{width:22px;height:22px}
+.guia li b{display:block;font-weight:500;font-size:15px;letter-spacing:-.01em}
+.guia li small{display:block;font-size:13px;color:var(--tx2);margin-top:2px;line-height:1.35}
+.guia li{animation:sobe .5s var(--ease) backwards}
+.guia li:nth-child(1){animation-delay:.12s}.guia li:nth-child(2){animation-delay:.2s}.guia li:nth-child(3){animation-delay:.28s}.guia li:nth-child(4){animation-delay:.36s}
+.guia .pe{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.guia .pe small{font-size:12px;color:var(--tx2)}
+.ajuda{position:fixed;right:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:5}
 .rodape{grid-column:1/-1;font-size:12px;color:var(--tx2);text-align:center;margin-top:-8px}
 
 /* ---------- responsivo ---------- */
@@ -291,6 +311,26 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
   <p class="rodape">Tela do app montada com os dados de demonstração do protótipo aprovado do Club. Os banners são os 130 do Figma, exportados em 720×360 com a pessoa saindo do card.</p>
 </main>
 
+<dialog class="guia" id="guia" aria-labelledby="guia-t">
+  <div class="in">
+    <div>
+      <p class="kicker">Como usar</p>
+      <h2 id="guia-t" style="margin-top:12px">130 banners do app,<br><span>na tela do iGreen Club.</span></h2>
+    </div>
+    <ol>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>Passe os banners</b><small>Use ‹ e Próximo, as setas do teclado ou arraste o banner no celular.</small></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></i><div><b>Clique para ampliar</b><small>O banner abre grande, no tamanho do Figma. Esc ou clique fora para fechar.</small></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></i><div><b>Filtre por lote</b><small>Todos, Lote 1, Lote 2 ou Lote 3. As miniaturas levam direto a cada banner.</small></div></li>
+      <li><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><div><b>Passar sozinho</b><small>Troca a cada 4 segundos. A tecla Espaço liga e desliga.</small></div></li>
+    </ol>
+    <div class="pe">
+      <small>Para ver de novo, use o botão ? no canto.</small>
+      <button class="bt prim" id="guia-ok" autofocus>Começar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
+<button class="bt ajuda" id="ajuda" aria-label="Como usar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1" stroke-linecap="round"/></svg></button>
+
 <dialog class="zoom" id="zoom" aria-label="Banner ampliado">
   <button class="bt fecha" id="zfecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="caixa">
@@ -391,6 +431,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) paraA
 
 // ---------- teclado ----------
 addEventListener('keydown', e => {
+  if (guia.open) return;
   if (e.target.closest('input,textarea')) return;
   if (e.key === 'ArrowRight') { passo(1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { passo(-1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
@@ -459,6 +500,13 @@ function escala() {
 }
 addEventListener('resize', escala); escala();
 monta(); atual = -1; ir(0);
+
+// ---------- instrução de entrada ----------
+const guia = $('guia');
+$('guia-ok').onclick = () => guia.close();
+guia.addEventListener('click', e => { if (e.target === guia) guia.close(); });
+$('ajuda').onclick = () => { paraAuto(); guia.showModal(); };
+guia.showModal();
 </script>
 </body>
 </html>
