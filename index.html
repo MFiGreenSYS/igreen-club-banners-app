@@ -153,6 +153,26 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 .abas span.on{background:#F2F5F3;color:#111513}
 .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111513;opacity:.85;z-index:30}
 
+/* banner ampliado */
+.zoom{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:clamp(16px,4vw,48px);border:0;
+  background:transparent;color:var(--tx);display:grid;place-items:center;overflow:auto}
+.zoom:not([open]){display:none}
+.zoom::backdrop{background:rgba(4,7,4,.88);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.zoom .caixa{width:min(1170px,100%);display:grid;gap:22px;justify-items:center}
+.zoom figure{position:relative;width:100%;aspect-ratio:2/1;margin:0}
+.zoom figure img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 40px 60px rgba(0,0,0,.6))}
+.zoom[open] figure{animation:amplia .5s var(--ease) both}
+.zoom figure.troca{animation:sobe .45s var(--ease) both}
+@keyframes amplia{from{opacity:0;transform:scale(.9) translateY(16px)}to{opacity:1;transform:none}}
+.zoom .barra-z{width:100%;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.zoom .txt-z{flex:1;min-width:220px;display:grid;gap:4px}
+.zoom .txt-z .k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+.zoom .txt-z .fr{font-size:20px;letter-spacing:-.02em}
+.zoom .txt-z .meta{font-size:13px;color:var(--tx2);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.zoom .txt-z{flex-basis:100%}.zoom .barra-z .prim{flex:1}}
+.zoom .fecha{position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px)}
+.vitrine .sl{cursor:zoom-in}
+.vitrine.arrasta .sl{cursor:grabbing}
 .rodape{grid-column:1/-1;font-size:12px;color:var(--tx2);text-align:center;margin-top:-8px}
 
 /* ---------- responsivo ---------- */
@@ -209,7 +229,7 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 
     <div class="tiras" id="tiras" aria-label="Todos os banners"></div>
 
-    <p class="dica"><span><kbd>←</kbd> <kbd>→</kbd> trocar</span><span><kbd>Espaço</kbd> passar sozinho</span><span>No celular: arraste o banner</span></p>
+    <p class="dica"><span><kbd>←</kbd> <kbd>→</kbd> trocar</span><span>Clique no banner para ampliar</span><span><kbd>Espaço</kbd> passar sozinho</span><span>No celular: arraste o banner</span></p>
   </section>
 
   <section class="palco" id="palco" aria-label="Celular com a home do iGreen Club">
@@ -270,6 +290,18 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 
   <p class="rodape">Tela do app montada com os dados de demonstração do protótipo aprovado do Club. Os banners são os 130 do Figma, exportados em 720×360 com a pessoa saindo do card.</p>
 </main>
+
+<dialog class="zoom" id="zoom" aria-label="Banner ampliado">
+  <button class="bt fecha" id="zfecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <div class="caixa">
+    <figure id="zfig"><img id="zimg" alt="" width="936" height="468"></figure>
+    <div class="barra-z">
+      <div class="txt-z"><p class="k" id="zk"></p><p class="fr" id="zfr"></p><p class="meta" id="zmeta"></p></div>
+      <button class="bt" id="zant" aria-label="Banner anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="bt prim" id="zprox" aria-label="Próximo banner">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</dialog>
 
 <script>
 // [kicker, frase, cta, nome] — gerado de banners.json
@@ -360,8 +392,9 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) paraA
 // ---------- teclado ----------
 addEventListener('keydown', e => {
   if (e.target.closest('input,textarea')) return;
-  if (e.key === 'ArrowRight') { passo(1); e.preventDefault(); }
-  else if (e.key === 'ArrowLeft') { passo(-1); e.preventDefault(); }
+  if (e.key === 'ArrowRight') { passo(1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { passo(-1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
+  else if (zoom.open) return;
   else if (e.key === ' ' && !e.target.closest('button')) { auto ? paraAuto() : ligaAuto(); e.preventDefault(); }
 });
 
@@ -373,11 +406,34 @@ vit.addEventListener('pointermove', e => {
   dx = (e.clientX - x0) / parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s') || 1);
   posiciona(lista.indexOf(atual), dx);
 });
-const solta = () => {
+const solta = e => {
   if (x0 === null) return; x0 = null; vit.classList.remove('arrasta'); trilho.classList.remove('seco');
-  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); } else posiciona(lista.indexOf(atual));
+  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); return; }
+  posiciona(lista.indexOf(atual));
+  if (e.type === 'pointerup' && Math.abs(dx) < 6) {          // toque: o banner da vez amplia; o vizinho vira o da vez
+    const sl = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('sl'));
+    const i = sl ? +sl.dataset.i : atual;
+    if (i === atual) amplia(); else { ir(i); paraAuto(); }
+  }
 };
 vit.addEventListener('pointerup', solta); vit.addEventListener('pointercancel', solta);
+
+// ---------- banner ampliado ----------
+const zoom = $('zoom'), zimg = $('zimg'), zfig = $('zfig');
+const grande = i => 'img/grande/g' + pad(i + 1) + '.webp';
+function preencheZoom(anima) {
+  const b = B[atual];
+  zimg.src = grande(atual); zimg.alt = b[1];
+  $('zk').textContent = b[0]; $('zfr').textContent = b[1];
+  $('zmeta').textContent = pad(atual + 1) + ' / ' + N + ' · ' + b[2] + ' · ' + (lote(atual) === 3 ? 'Lote 3 · ' : 'Lote ' + lote(atual) + ' · ') + b[3];
+  if (anima && !reduz) { zfig.classList.remove('troca'); void zfig.offsetWidth; zfig.classList.add('troca'); }
+  const k = lista.indexOf(atual); [1, -1].forEach(d => { new Image().src = grande(lista[(k + d + lista.length) % lista.length]); });
+}
+function amplia() { paraAuto(); preencheZoom(false); zoom.showModal(); $('zprox').focus(); }
+$('zfecha').onclick = () => zoom.close();
+zoom.addEventListener('click', e => { if (e.target === zoom || e.target.classList.contains('caixa')) zoom.close(); });
+$('zprox').onclick = () => { passo(1); preencheZoom(true); };
+$('zant').onclick = () => { passo(-1); preencheZoom(true); };
 
 // ---------- filtros ----------
 $('filtros').addEventListener('click', e => {
