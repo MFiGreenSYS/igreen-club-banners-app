@@ -126,10 +126,6 @@ h1 span{color:var(--tx2)}
 .sl{flex:none;width:326px;height:163px;position:relative}
 .sl img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(6,40,20,.28));-webkit-user-drag:none;user-select:none}
 .pag{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0}
-.pag .tr{width:120px;height:4px;border-radius:2px;background:#DCE2DE;overflow:hidden}
-.pag .tr i{display:block;height:100%;width:100%;background:#338449;transform-origin:0 50%;transform:scaleX(0)}
-.pag .tr i.corre{animation:corre var(--dur,4s) linear both}
-@keyframes corre{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .pag b{font-size:11px;font-weight:800;color:#545C57;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
 
 .sec{margin:22px 16px 0}
@@ -171,20 +167,35 @@ h1 span{color:var(--tx2)}
 .zoom .fecha{position:fixed;top:clamp(12px,2vw,24px);right:clamp(12px,2vw,24px)}
 .vitrine .sl{cursor:zoom-in}
 .vitrine.arrasta .sl{cursor:grabbing}
-/* instrução de uso, fixa no painel */
-.guia{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.guia li{display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--ln);border-radius:16px;background:var(--card);
-  animation:sobe .5s var(--ease) backwards}
-.guia li:nth-child(2){animation-delay:.08s}.guia li:nth-child(3){animation-delay:.16s}.guia li:nth-child(4){animation-delay:.24s}
-.guia li i{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;background:rgba(24,255,0,.08);color:var(--g)}
-.guia li i svg{width:18px;height:18px}
-.guia li b{display:block;font-weight:500;font-size:13px;letter-spacing:-.01em}
-.guia li small{display:block;font-size:11.5px;color:var(--tx2);margin-top:1px;line-height:1.3}
-@media (max-width:1180px){.guia{grid-template-columns:1fr}h1{font-size:clamp(28px,3.4vw,40px)}}
+/* tutorial guiado: destaca a parte da tela e mostra um balão junto dela */
+.ver-tour{align-self:flex-start;display:inline-flex;gap:8px;align-items:center;font-size:13px;color:var(--tx2);padding:6px 2px}
+.ver-tour svg{width:16px;height:16px}
+.ver-tour:hover{color:var(--g)}
+.tour-foco{position:fixed;left:0;top:0;z-index:50;pointer-events:none;border-radius:24px;
+  box-shadow:0 0 0 2px rgba(24,255,0,.85),0 0 28px 2px rgba(24,255,0,.25),0 0 0 200vmax rgba(3,6,3,.66);
+  transition:transform .55s var(--ease),opacity .3s}
+.tour-foco::after{content:"";position:absolute;inset:-2px;border-radius:inherit;border:2px solid var(--g);animation:pulsa 1.8s ease-out infinite}
+@keyframes pulsa{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.08)}}
+.tour-tip{position:fixed;left:0;top:0;z-index:51;width:min(320px,calc(100vw - 24px));padding:18px 18px 14px;border-radius:20px;
+  background:#121712;border:1px solid rgba(24,255,0,.28);box-shadow:0 24px 60px -12px rgba(0,0,0,.8);transition:transform .55s var(--ease),opacity .3s}
+.tour-tip .seta{position:absolute;width:14px;height:14px;background:#121712;border:1px solid rgba(24,255,0,.28);transform:rotate(45deg)}
+.tour-tip.baixo .seta{top:-8px;border-right:0;border-bottom:0}
+.tour-tip.cima .seta{bottom:-8px;border-left:0;border-top:0}
+.tour-tip .n{font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--g)}
+.tour-tip h4{font-weight:500;font-size:18px;letter-spacing:-.02em;margin-top:8px}
+.tour-tip p{font-size:13.5px;line-height:1.45;color:var(--tx2);margin-top:6px}
+.tour-tip p.n{margin-top:0;color:var(--g)}
+.tour-tip .acoes{display:flex;justify-content:space-between;align-items:center;margin-top:14px}
+.tour-tip .pular{font-size:12.5px;color:var(--tx2)}
+.tour-tip .pular:hover{color:var(--tx)}
+.tour-tip .bt{height:40px;padding:0 18px;font-size:14px}
+.tour-off .tour-foco,.tour-off .tour-tip{opacity:0;pointer-events:none}
+.tour-tip .in-t{animation:sobe .45s var(--ease) both}
 .rodape{grid-column:1/-1;font-size:12px;color:var(--tx2);text-align:center;margin-top:-8px}
 
 /* ---------- responsivo ---------- */
 @media (max-width:1180px){
+  h1{font-size:clamp(28px,3.4vw,40px)}
   .filtros{gap:2px}
   .filtros button{padding:0 9px;font-size:12px}
 }
@@ -213,12 +224,7 @@ h1 span{color:var(--tx2)}
       <h1 style="margin-top:14px">Cada banner na home<br><span>do jeito que o cliente vê.</span></h1>
     </div>
 
-    <ol class="guia" aria-label="Como usar">
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><div><b>Passe os banners</b><small>‹ Próximo, setas do teclado ou arraste no celular</small></div></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></svg></i><div><b>Clique para ampliar</b><small>Abre no tamanho do Figma; Esc fecha</small></div></li>
-      <li><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M7 12h10M10 18h4"/></svg></i><div><b>Filtre por lote</b><small>Ou toque numa miniatura para ir direto</small></div></li>
-      <li><i><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></i><div><b>Passar sozinho</b><small>Troca a cada 4 s; Espaço liga e desliga</small></div></li>
-    </ol>
+    <button class="ver-tour" id="ver-tour"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1" stroke-linecap="round"/></svg>Ver o tutorial</button>
 
     <div class="contador" aria-live="polite"><b id="num">001</b><i>/ <span id="tot">130</span></i></div>
 
@@ -231,7 +237,6 @@ h1 span{color:var(--tx2)}
     <div class="controles">
       <button class="bt" id="ant" aria-label="Banner anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="bt prim" id="prox" aria-label="Próximo banner">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
-      <button class="bt txt" id="play" aria-pressed="false" aria-label="Passar sozinho"><svg id="icplay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Passar sozinho</span></button>
     </div>
 
     <div class="filtros" role="group" aria-label="Filtrar por lote" id="filtros">
@@ -277,7 +282,7 @@ h1 span{color:var(--tx2)}
             </div>
 
             <div class="vitrine" id="vitrine" aria-roledescription="carrossel" aria-label="Banners da home"><div class="trilho" id="trilho"></div></div>
-            <div class="pag"><div class="tr"><i id="barra"></i></div><b id="pagn">1 / 130</b></div>
+            <div class="pag"><b id="pagn">1 / 130</b></div>
 
             <div class="sec">
               <h3>Presente do dia</h3>
@@ -303,6 +308,19 @@ h1 span{color:var(--tx2)}
   <p class="rodape">Tela do app montada com os dados de demonstração do protótipo aprovado do Club. Os banners são os 130 do Figma, exportados em 720×360 com a pessoa saindo do card.</p>
 </main>
 
+<div class="tour-off" id="tour">
+  <div class="tour-foco" id="tour-foco"></div>
+  <div class="tour-tip baixo" id="tour-tip" role="dialog" aria-labelledby="tour-t" aria-live="polite">
+    <i class="seta" id="tour-seta"></i>
+    <div class="in-t" id="tour-in">
+      <p class="n" id="tour-n"></p>
+      <h4 id="tour-t"></h4>
+      <p id="tour-d"></p>
+      <div class="acoes"><button class="pular" id="tour-pular">Pular tutorial</button><button class="bt prim" id="tour-ok"></button></div>
+    </div>
+  </div>
+</div>
+
 <dialog class="zoom" id="zoom" aria-label="Banner ampliado">
   <button class="bt fecha" id="zfecha" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   <div class="caixa">
@@ -323,8 +341,8 @@ const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
 const src = i => 'img/banners/b' + pad(i + 1) + '.webp';
 const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
-let atual = 0, filtro = 0, lista = B.map((_, i) => i), auto = null, DUR = 4000;
-const vit = $('vitrine'), barra = $('barra');
+let atual = 0, filtro = 0, lista = B.map((_, i) => i);
+const vit = $('vitrine');
 $('tot').textContent = N;
 
 // ---------- miniaturas ----------
@@ -337,7 +355,7 @@ B.forEach((b, i) => {
   frag.appendChild(t);
 });
 $('tiras').appendChild(frag);
-$('tiras').addEventListener('click', e => { const t = e.target.closest('button'); if (t) { ir(+t.dataset.i); paraAuto(); } });
+$('tiras').addEventListener('click', e => { const t = e.target.closest('button'); if (t) ir(+t.dataset.i); });
 
 // ---------- carrossel ----------
 const trilho = $('trilho'), PASSO = 336;          // 326 do banner + 10 de espaço
@@ -379,27 +397,13 @@ function texto(i) {
 }
 function ir(i) {
   const salto = Math.abs(lista.indexOf(i) - lista.indexOf(atual)) > 3;
-  atual = i; mostra(i, salto); texto(i); reiniciaBarra();
+  atual = i; mostra(i, salto); texto(i); tour('troca');
 }
 function passo(d) { const k = lista.indexOf(atual); ir(lista[(k + d + lista.length) % lista.length]); }
 
-// ---------- passar sozinho ----------
-// o relógio é o setTimeout; a barra só mostra o tempo (com movimento reduzido ela fica parada, a troca continua a cada 4 s)
-let relogio = 0;
-function reiniciaBarra() {
-  clearTimeout(relogio);
-  barra.classList.remove('corre'); barra.style.transform = auto ? '' : 'scaleX(0)';
-  if (auto) {
-    void barra.offsetWidth; barra.style.setProperty('--dur', DUR + 'ms'); barra.classList.add('corre');
-    relogio = setTimeout(() => { if (auto) passo(1); }, DUR);
-  }
-}
-function ligaAuto() { auto = true; $('play').setAttribute('aria-pressed', 'true'); $('icplay').innerHTML = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; reiniciaBarra(); }
-function paraAuto() { if (!auto) return; auto = null; $('play').setAttribute('aria-pressed', 'false'); $('icplay').innerHTML = '<path d="M8 5v14l11-7z"/>'; reiniciaBarra(); }
-$('play').onclick = () => auto ? paraAuto() : ligaAuto();
+// ---------- botões ----------
 $('prox').onclick = () => { passo(1); };
 $('ant').onclick = () => { passo(-1); };
-document.addEventListener('visibilitychange', () => { if (document.hidden) paraAuto(); });
 
 // ---------- teclado ----------
 addEventListener('keydown', e => {
@@ -407,7 +411,6 @@ addEventListener('keydown', e => {
   if (e.key === 'ArrowRight') { passo(1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
   else if (e.key === 'ArrowLeft') { passo(-1); if (zoom.open) preencheZoom(true); e.preventDefault(); }
   else if (zoom.open) return;
-  else if (e.key === ' ' && !e.target.closest('button')) { auto ? paraAuto() : ligaAuto(); e.preventDefault(); }
 });
 
 // ---------- arrastar no celular ----------
@@ -420,12 +423,12 @@ vit.addEventListener('pointermove', e => {
 });
 const solta = e => {
   if (x0 === null) return; x0 = null; vit.classList.remove('arrasta'); trilho.classList.remove('seco');
-  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); return; }
+  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); return; }
   posiciona(lista.indexOf(atual));
   if (e.type === 'pointerup' && Math.abs(dx) < 6) {          // toque: o banner da vez amplia; o vizinho vira o da vez
     const sl = document.elementsFromPoint(e.clientX, e.clientY).find(el => el.classList && el.classList.contains('sl'));
     const i = sl ? +sl.dataset.i : atual;
-    if (i === atual) amplia(); else { ir(i); paraAuto(); }
+    if (i === atual) amplia(); else ir(i);
   }
 };
 vit.addEventListener('pointerup', solta); vit.addEventListener('pointercancel', solta);
@@ -441,7 +444,7 @@ function preencheZoom(anima) {
   if (anima && !reduz) { zfig.classList.remove('troca'); void zfig.offsetWidth; zfig.classList.add('troca'); }
   const k = lista.indexOf(atual); [1, -1].forEach(d => { new Image().src = grande(lista[(k + d + lista.length) % lista.length]); });
 }
-function amplia() { paraAuto(); preencheZoom(false); zoom.showModal(); $('zprox').focus(); }
+function amplia() { preencheZoom(false); zoom.showModal(); $('zprox').focus(); tour('amplia'); }
 $('zfecha').onclick = () => zoom.close();
 zoom.addEventListener('click', e => { if (e.target === zoom || e.target.classList.contains('caixa')) zoom.close(); });
 $('zprox').onclick = () => { passo(1); preencheZoom(true); };
@@ -455,7 +458,7 @@ $('filtros').addEventListener('click', e => {
   lista = B.map((_, i) => i).filter(i => !filtro || lote(i) === filtro);
   document.querySelectorAll('#tiras button').forEach(t => t.hidden = filtro && +t.dataset.l !== filtro);
   $('tiras').scrollLeft = 0;
-  const alvo = lista.includes(atual) ? atual : lista[0]; monta(); atual = -1; ir(alvo);
+  const alvo = lista.includes(atual) ? atual : lista[0]; monta(); atual = -1; ir(alvo); tour('filtro');
 });
 
 // ---------- escala do celular ----------
@@ -470,8 +473,58 @@ function escala() {
   });
 }
 addEventListener('resize', escala); escala();
-monta(); atual = -1; ir(0);
+// ---------- tutorial guiado ----------
+// Cada passo destaca uma parte da tela com um balão; avança quando a pessoa faz a ação (ou clica no botão do balão).
+const PASSOS = [
+  { alvo: () => vit, t: 'Passe os banners', d: 'Arraste o banner para o lado ou use o botão Próximo para ver o seguinte.', acao: 'troca' },
+  { alvo: () => vit, t: 'Clique para ampliar', d: 'Clique no banner: ele abre grande, no tamanho do Figma. Para fechar, use o × ou a tecla Esc.', acao: 'amplia' },
+  { alvo: () => $('filtros'), t: 'Filtre por lote', d: 'Escolha Lote 1, 2 ou 3 para ver só os banners daquele lote.', acao: 'filtro' }
+];
+const tourEl = $('tour'), foco = $('tour-foco'), tip = $('tour-tip');
+let pt = -1, rqT = 0;
+function tourPos() {
+  cancelAnimationFrame(rqT);
+  rqT = requestAnimationFrame(() => {
+    if (pt < 0) return;
+    const r = PASSOS[pt].alvo().getBoundingClientRect(), pad = 10, m = 12;
+    foco.style.width = (r.width + pad * 2) + 'px'; foco.style.height = (r.height + pad * 2) + 'px';
+    foco.style.transform = 'translate(' + (r.left - pad) + 'px,' + (r.top - pad) + 'px)';
+    const tw = tip.offsetWidth, th = tip.offsetHeight;
+    let top = r.bottom + pad + 16, lado = 'baixo';
+    if (top + th > innerHeight - m && r.top - pad - 16 - th > m) { top = r.top - pad - 16 - th; lado = 'cima'; }
+    top = Math.max(m, Math.min(top, innerHeight - th - m));
+    const left = Math.max(m, Math.min(r.left + r.width / 2 - tw / 2, innerWidth - tw - m));
+    tip.classList.toggle('baixo', lado === 'baixo'); tip.classList.toggle('cima', lado === 'cima');
+    tip.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+    $('tour-seta').style.left = Math.max(18, Math.min(r.left + r.width / 2 - left - 7, tw - 32)) + 'px';
+  });
+}
+function tourVai(k) {
+  if (k < 0 || k >= PASSOS.length) { pt = -1; tourEl.className = 'tour-off'; return; }
+  pt = k;
+  const p = PASSOS[k];
+  $('tour-n').textContent = 'Passo ' + (k + 1) + ' de ' + PASSOS.length;
+  $('tour-t').textContent = p.t; $('tour-d').textContent = p.d;
+  $('tour-ok').textContent = k === PASSOS.length - 1 ? 'Concluir' : 'Próximo';
+  tourEl.className = '';
+  const ti = $('tour-in'); ti.classList.remove('in-t'); void ti.offsetWidth; ti.classList.add('in-t');
+  const el = p.alvo(), r = el.getBoundingClientRect();
+  if (r.top < 0 || r.bottom > innerHeight - 160) el.scrollIntoView({ block: 'center', behavior: reduz ? 'auto' : 'smooth' });
+  tourPos(); setTimeout(tourPos, 500);
+}
+function tour(acao) {                                // chamada pelas ações da página
+  if (pt < 0 || PASSOS[pt].acao !== acao) return;
+  if (acao === 'amplia') { tourEl.className = 'tour-off'; return; }   // o passo 3 vem quando fechar o banner ampliado
+  const k = pt; setTimeout(() => { if (pt === k) tourVai(k + 1); }, 450);
+}
+zoom.addEventListener('close', () => { if (pt === 1) tourVai(2); else if (pt >= 0) tourEl.className = ''; });
+$('tour-ok').onclick = () => tourVai(pt + 1);
+$('tour-pular').onclick = () => tourVai(-1);
+$('ver-tour').onclick = () => tourVai(0);
+addEventListener('resize', tourPos); addEventListener('scroll', tourPos, true);
 
+monta(); atual = -1; ir(0);
+tourVai(0);
 </script>
 </body>
 </html>
