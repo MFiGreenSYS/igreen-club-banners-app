@@ -73,8 +73,7 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 .palco{perspective:1800px;display:flex;justify-content:center}
 .fone-box{width:calc(414px*var(--s));height:calc(868px*var(--s));position:relative}
 .fone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;transform:scale(var(--s))}
-.giro{width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
-.modo3d .giro{transform:rotateY(-16deg) rotateX(6deg) rotateZ(1deg)}
+.giro{width:100%;height:100%}
 .corpo{position:absolute;inset:0;border-radius:64px;padding:12px;
   background:linear-gradient(145deg,#3a3f3b 0%,#1a1d1b 18%,#0e100f 50%,#24282a 82%,#4a504c 100%);
   box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 30px 60px -20px rgba(24,255,0,.10),inset 0 0 0 1.5px rgba(255,255,255,.12),inset 0 0 0 5px #060706}
@@ -176,8 +175,7 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .modo3d .giro{transform:none}
-}
+  }
 </style>
 </head>
 <body>
@@ -200,7 +198,6 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
       <button class="bt" id="ant" aria-label="Banner anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
       <button class="bt prim" id="prox" aria-label="Próximo banner">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
       <button class="bt txt" id="play" aria-pressed="false" aria-label="Passar sozinho"><svg id="icplay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Passar sozinho</span></button>
-      <button class="bt txt" id="vista" aria-pressed="true" aria-label="Alternar celular em 3D ou de frente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg><span>3D</span></button>
     </div>
 
     <div class="filtros" role="group" aria-label="Filtrar por lote" id="filtros">
@@ -215,7 +212,7 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
     <p class="dica"><span><kbd>←</kbd> <kbd>→</kbd> trocar</span><span><kbd>Espaço</kbd> passar sozinho</span><span>No celular: arraste o banner</span></p>
   </section>
 
-  <section class="palco modo3d" id="palco" aria-label="Celular com a home do iGreen Club">
+  <section class="palco" id="palco" aria-label="Celular com a home do iGreen Club">
     <div class="fone-box"><div class="fone"><div class="giro">
       <div class="corpo">
         <i class="bot a"></i><i class="bot b"></i><i class="bot c"></i><i class="bot d"></i>
@@ -393,9 +390,6 @@ $('filtros').addEventListener('click', e => {
   const alvo = lista.includes(atual) ? atual : lista[0]; monta(); atual = -1; ir(alvo);
 });
 
-// ---------- vista 3D / frente ----------
-$('vista').onclick = () => { const on = $('palco').classList.toggle('modo3d'); $('vista').setAttribute('aria-pressed', on); $('vista').querySelector('span').textContent = on ? '3D' : 'De frente'; };
-
 // ---------- escala do celular ----------
 let rq = 0;
 function escala() {
@@ -408,7 +402,6 @@ function escala() {
   });
 }
 addEventListener('resize', escala); escala();
-if (innerWidth <= 760) { $('palco').classList.remove('modo3d'); $('vista').setAttribute('aria-pressed', 'false'); $('vista').querySelector('span').textContent = 'De frente'; }
 monta(); atual = -1; ir(0);
 </script>
 </body>
