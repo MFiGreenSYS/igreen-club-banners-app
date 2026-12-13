@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:999px}
 
 /* ---------- layout ---------- */
-.wrap{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(340px,520px) auto;gap:clamp(32px,6vw,96px);
+.wrap{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(300px,520px) auto;gap:clamp(32px,6vw,96px);
   align-items:center;justify-content:center;padding:clamp(24px,4vh,48px) clamp(20px,4vw,64px)}
 .painel{display:flex;flex-direction:column;gap:28px;min-width:0}
 .kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);font-weight:500}
@@ -51,7 +51,8 @@ h1 span{color:var(--tx2)}
 .bt.prim:hover{background:#4dff3a}
 .bt[aria-pressed="true"]{border-color:rgba(24,255,0,.5);color:var(--g)}
 
-.filtros{display:flex;gap:6px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--card);width:max-content;max-width:100%;overflow-x:auto}
+.filtros{display:flex;gap:6px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--card);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.filtros::-webkit-scrollbar{display:none}
 .filtros button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--tx2);white-space:nowrap;transition:background .2s,color .2s}
 .filtros button:hover{color:var(--tx)}
 .filtros button[aria-pressed="true"]{background:rgba(24,255,0,.12);color:var(--g)}
@@ -118,19 +119,16 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 .plano .seta{margin-left:auto;width:30px;height:30px;border-radius:15px;background:#338449;display:grid;place-items:center;color:#fff}
 .plano .seta svg{width:14px;height:14px}
 
-/* vitrine de banners */
-.vitrine{position:relative;margin:-10px 16px 0;height:179px;z-index:3;touch-action:pan-y;cursor:grab}
-.vitrine .bn{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity;
-  filter:drop-shadow(0 14px 18px rgba(6,40,20,.28))}
-.vitrine .bn.entra{animation:entra .62s var(--ease) both}
-.vitrine .bn.sai{animation:sai .42s cubic-bezier(.4,0,1,1) both}
-.vitrine .bn.entra.vol{animation-name:entraV}.vitrine .bn.sai.vol{animation-name:saiV}
-@keyframes entra{from{opacity:0;transform:translateX(36px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes sai{to{opacity:0;transform:translateX(-36px) scale(.97)}}
-@keyframes entraV{from{opacity:0;transform:translateX(-36px) scale(.97)}to{opacity:1;transform:none}}
-@keyframes saiV{to{opacity:0;transform:translateX(36px) scale(.97)}}
-.vitrine.arrasta .bn{animation:none!important}
-.pag{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0}
+/* vitrine de banners: carrossel lateral com o próximo aparecendo na direita, como no app */
+.vitrine{position:relative;margin:-10px 16px 0;height:163px;z-index:3;touch-action:pan-y;cursor:grab}
+.vitrine.arrasta{cursor:grabbing}
+.trilho{display:flex;gap:10px;height:100%;will-change:transform;transition:transform .6s var(--ease)}
+.trilho.seco{transition:none}
+.trilho.pulo{animation:pulo .5s var(--ease) both}
+@keyframes pulo{from{opacity:.25;transform:var(--x) translateX(24px)}to{opacity:1;transform:var(--x)}}
+.sl{flex:none;width:326px;height:163px;position:relative}
+.sl img{position:absolute;inset:0;width:100%;height:100%;display:block;filter:drop-shadow(0 14px 18px rgba(6,40,20,.28));-webkit-user-drag:none;user-select:none}
+.pag{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px 0 0}
 .pag .tr{width:120px;height:4px;border-radius:2px;background:#DCE2DE;overflow:hidden}
 .pag .tr i{display:block;height:100%;width:100%;background:#338449;transform-origin:0 50%;transform:scaleX(0)}
 .pag .tr i.corre{animation:corre var(--dur,4s) linear both}
@@ -154,16 +152,16 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
 .abas{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:18px;padding:4px;font-size:12px;font-weight:700;text-align:center;box-shadow:inset 0 0 0 1px #E3E8E4}
 .abas span{padding:9px 0;border-radius:14px;color:#6A726D}
 .abas span.on{background:#F2F5F3;color:#111513}
-.premios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.premios div{height:150px;border-radius:22px;background:linear-gradient(160deg,#45B574,#23874D 40%,#155F35);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:800;line-height:1.2}
-.premios div small{font-size:10px;font-weight:600;opacity:.8}
-.premios div span{align-self:flex-start;background:#fff;color:#0D4426;border-radius:13px;padding:3px 8px;font-size:10px;margin-bottom:auto}
 .home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111513;opacity:.85;z-index:30}
 
 .rodape{grid-column:1/-1;font-size:12px;color:var(--tx2);text-align:center;margin-top:-8px}
 
 /* ---------- responsivo ---------- */
-@media (max-width:1020px){
+@media (max-width:1180px){
+  .filtros{gap:2px}
+  .filtros button{padding:0 9px;font-size:12px}
+}
+@media (max-width:760px){
   .wrap{grid-template-columns:1fr;justify-items:center;gap:28px}
   .palco{order:-1}
   .painel{width:min(560px,100%)}
@@ -249,9 +247,7 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
               <div class="plano"><span class="selo">Club+</span>No Premium, +20 números<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
             </div>
 
-            <div class="vitrine" id="vitrine" aria-roledescription="carrossel" aria-label="Banner da home">
-              <img class="bn" id="bn0" src="img/banners/b001.webp" alt="" width="720" height="360" fetchpriority="high" draggable="false">
-            </div>
+            <div class="vitrine" id="vitrine" aria-roledescription="carrossel" aria-label="Banners da home"><div class="trilho" id="trilho"></div></div>
             <div class="pag"><div class="tr"><i id="barra"></i></div><b id="pagn">1 / 130</b></div>
 
             <div class="sec">
@@ -266,13 +262,6 @@ kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;pad
             </div>
             <div class="sec">
               <div class="abas"><span class="on">Sorteios</span><span>Missões</span><span>Trocas</span></div>
-            </div>
-            <div class="sec">
-              <h3>Próximos sorteios</h3>
-              <div class="premios">
-                <div><span>Faltam 6 dias</span>BYD Dolphin Mini 0 km<small>1º sorteio</small></div>
-                <div><span>Faltam 13 dias</span>R$ 25 mil em ouro<small>2º sorteio</small></div>
-              </div>
             </div>
           </div>
           <div class="home-ind"></div>
@@ -309,30 +298,29 @@ B.forEach((b, i) => {
 $('tiras').appendChild(frag);
 $('tiras').addEventListener('click', e => { const t = e.target.closest('button'); if (t) { ir(+t.dataset.i); paraAuto(); } });
 
-// ---------- troca ----------
-let pedido = 0;
-function mostra(i, volta) {
-  const meu = ++pedido;
-  const novo = new Image(720, 360);
-  novo.className = 'bn'; novo.alt = B[i][1]; novo.draggable = false; novo.decoding = 'async'; novo.src = src(i);
-  const entra = () => {
-    if (meu !== pedido) return;                       // clique mais novo já pediu outro banner
-    vit.querySelectorAll('.bn.sai').forEach(v => v.remove());
-    const velho = vit.querySelector('.bn');
-    vit.appendChild(novo);
-    if (!reduz) { novo.classList.add('entra'); if (volta) novo.classList.add('vol'); }
-    if (velho) {
-      if (reduz) velho.remove();
-      else {
-        velho.classList.add('sai'); if (volta) velho.classList.add('vol');
-        const tira = () => velho.remove();
-        velho.addEventListener('animationend', tira, { once: true }); setTimeout(tira, 600);
-      }
-    }
-  };
-  novo.decode ? novo.decode().then(entra, entra) : entra();
-  [1, -1, 2].forEach(d => { const j = lista[(lista.indexOf(i) + d + lista.length) % lista.length]; new Image().src = src(j); });
+// ---------- carrossel ----------
+const trilho = $('trilho'), PASSO = 336;          // 326 do banner + 10 de espaço
+let slots = [];
+function monta() {                                   // um cartão por banner da lista (filtro)
+  trilho.innerHTML = '';
+  slots = lista.map(i => { const d = document.createElement('div'); d.className = 'sl'; d.dataset.i = i; trilho.appendChild(d); return d; });
 }
+function carrega(k) {                                // só as imagens perto da posição atual
+  for (let d = -2; d <= 3; d++) {
+    const s = slots[k + d]; if (!s || s.firstChild) continue;
+    const im = new Image(720, 360); im.decoding = 'async'; im.draggable = false; im.alt = B[+s.dataset.i][1]; im.src = src(+s.dataset.i);
+    s.appendChild(im);
+  }
+}
+function posiciona(k, dx = 0) { trilho.style.setProperty('--x', 'translateX(' + (-k * PASSO + dx) + 'px)'); trilho.style.transform = 'translateX(' + (-k * PASSO + dx) + 'px)'; }
+function mostra(i, salto) {
+  const k = lista.indexOf(i); carrega(k);
+  if (salto && !reduz) {                             // pulo longo (miniatura, volta ao início): sem atravessar o trilho todo
+    trilho.classList.add('seco'); posiciona(k); void trilho.offsetWidth; trilho.classList.remove('seco');
+    trilho.classList.remove('pulo'); void trilho.offsetWidth; trilho.classList.add('pulo');
+  } else { trilho.classList.remove('pulo'); posiciona(k); }
+}
+trilho.addEventListener('animationend', () => trilho.classList.remove('pulo'));
 function texto(i) {
   const b = B[i], inf = $('info');
   $('num').textContent = pad(i + 1);
@@ -348,12 +336,11 @@ function texto(i) {
     tr.scrollTo({ left: alvo, behavior: reduz ? 'auto' : 'smooth' });  // só rola a faixa, nunca a página
   }
 }
-function ir(i, volta) {
-  if (i === atual && vit.querySelector('.bn')) { texto(i); return; }
-  if (volta === undefined) volta = lista.indexOf(i) < lista.indexOf(atual);
-  atual = i; mostra(i, volta); texto(i); reiniciaBarra();
+function ir(i) {
+  const salto = Math.abs(lista.indexOf(i) - lista.indexOf(atual)) > 3;
+  atual = i; mostra(i, salto); texto(i); reiniciaBarra();
 }
-function passo(d) { const k = lista.indexOf(atual); ir(lista[(k + d + lista.length) % lista.length], d < 0); }
+function passo(d) { const k = lista.indexOf(atual); ir(lista[(k + d + lista.length) % lista.length]); }
 
 // ---------- passar sozinho ----------
 // o relógio é o setTimeout; a barra só mostra o tempo (com movimento reduzido ela fica parada, a troca continua a cada 4 s)
@@ -383,15 +370,15 @@ addEventListener('keydown', e => {
 
 // ---------- arrastar no celular ----------
 let x0 = null, dx = 0;
-vit.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; vit.setPointerCapture(e.pointerId); vit.classList.add('arrasta'); });
+vit.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; vit.setPointerCapture(e.pointerId); vit.classList.add('arrasta'); trilho.classList.add('seco'); });
 vit.addEventListener('pointermove', e => {
-  if (x0 === null) return; dx = (e.clientX - x0) / parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s') || 1);
-  const b = vit.querySelector('.bn:not(.sai)'); if (b) b.style.transform = 'translateX(' + dx + 'px)';
+  if (x0 === null) return;
+  dx = (e.clientX - x0) / parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s') || 1);
+  posiciona(lista.indexOf(atual), dx);
 });
 const solta = () => {
-  if (x0 === null) return; x0 = null; vit.classList.remove('arrasta');
-  const b = vit.querySelector('.bn:not(.sai)'); if (b) b.style.transform = '';
-  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); }
+  if (x0 === null) return; x0 = null; vit.classList.remove('arrasta'); trilho.classList.remove('seco');
+  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); } else posiciona(lista.indexOf(atual));
 };
 vit.addEventListener('pointerup', solta); vit.addEventListener('pointercancel', solta);
 
@@ -403,7 +390,7 @@ $('filtros').addEventListener('click', e => {
   lista = B.map((_, i) => i).filter(i => !filtro || lote(i) === filtro);
   document.querySelectorAll('#tiras button').forEach(t => t.hidden = filtro && +t.dataset.l !== filtro);
   $('tiras').scrollLeft = 0;
-  ir(lista.includes(atual) ? atual : lista[0], false);
+  const alvo = lista.includes(atual) ? atual : lista[0]; monta(); atual = -1; ir(alvo);
 });
 
 // ---------- vista 3D / frente ----------
@@ -414,14 +401,15 @@ let rq = 0;
 function escala() {
   cancelAnimationFrame(rq);
   rq = requestAnimationFrame(() => {
-    const largo = innerWidth > 1020;
-    const s = Math.min(1, (innerHeight - (largo ? 64 : 120)) / 868, (innerWidth - 32) / 414);
+    const lado = innerWidth > 760;                   // painel e celular lado a lado
+    const s = lado ? Math.min(1, (innerHeight - 64) / 868, (innerWidth - 300 - 48 - 64) / 414)
+                   : Math.min(1, (innerHeight - 120) / 868, (innerWidth - 32) / 414);
     document.documentElement.style.setProperty('--s', Math.max(.55, s).toFixed(3));
   });
 }
 addEventListener('resize', escala); escala();
-if (innerWidth <= 1020) { $('palco').classList.remove('modo3d'); $('vista').setAttribute('aria-pressed', 'false'); $('vista').querySelector('span').textContent = 'De frente'; }
-ir(0, false);
+if (innerWidth <= 760) { $('palco').classList.remove('modo3d'); $('vista').setAttribute('aria-pressed', 'false'); $('vista').querySelector('span').textContent = 'De frente'; }
+monta(); atual = -1; ir(0);
 </script>
 </body>
 </html>
