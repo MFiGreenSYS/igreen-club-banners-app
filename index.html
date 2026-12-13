@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banners do App · iGreen Club · mockup</title>
+<link rel="preload" as="image" href="img/banners/b001.webp" fetchpriority="high">
+<style>
+:root{
+  --bg:#0A0D0A; --bg2:#0D110D; --g:#18FF00; --az:#3AD1FF;
+  --tx:#F2FFF0; --tx2:rgba(232,255,228,.62); --ln:rgba(232,255,228,.13); --card:rgba(255,255,255,.03);
+  --ease:cubic-bezier(.16,1.1,.3,1);
+  --f:'Inter Display','Inter','Segoe UI Variable Display','Segoe UI',system-ui,sans-serif;
+  --s:1;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--tx);font-family:var(--f);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;
+  background:radial-gradient(60% 70% at 72% 45%,rgba(24,255,0,.06),transparent 70%),radial-gradient(40% 50% at 10% 100%,rgba(58,209,255,.05),transparent 70%)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--g);outline-offset:3px;border-radius:999px}
+
+/* ---------- layout ---------- */
+.wrap{position:relative;min-height:100vh;display:grid;grid-template-columns:minmax(340px,520px) auto;gap:clamp(32px,6vw,96px);
+  align-items:center;justify-content:center;padding:clamp(24px,4vh,48px) clamp(20px,4vw,64px)}
+.painel{display:flex;flex-direction:column;gap:28px;min-width:0}
+.kicker{font-size:12px;letter-spacing:.3em;text-transform:uppercase;color:var(--g);font-weight:500}
+h1{font-weight:400;font-size:clamp(34px,3.6vw,52px);line-height:1.06;letter-spacing:-.03em}
+h1 span{color:var(--tx2)}
+.contador{display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.contador b{font-weight:400;font-size:clamp(56px,6vw,84px);letter-spacing:-.04em;line-height:1;color:var(--tx)}
+.contador i{font-style:normal;color:var(--tx2);font-size:20px}
+.info{border:1px solid var(--ln);background:var(--card);border-radius:22px;padding:20px 22px;display:grid;gap:8px;min-height:132px}
+.info .k{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--g)}
+.info .fr{font-size:22px;line-height:1.2;letter-spacing:-.02em}
+.info .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+.chip{font-size:12px;color:var(--tx2);border:1px solid var(--ln);border-radius:999px;padding:5px 11px;white-space:nowrap}
+.chip.cta{color:var(--tx)}
+.info.troca .k,.info.troca .fr,.info.troca .meta{animation:sobe .5s var(--ease) both}
+.info.troca .fr{animation-delay:.05s}.info.troca .meta{animation-delay:.1s}
+@keyframes sobe{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+.controles{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.bt{height:52px;min-width:52px;padding:0 20px;border-radius:999px;border:1px solid var(--ln);background:var(--card);
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:15px;transition:background .2s,border-color .2s,transform .15s}
+.bt:hover{background:rgba(255,255,255,.07);border-color:rgba(232,255,228,.28)}
+.bt:active{transform:scale(.96)}
+.bt svg{width:18px;height:18px}
+.bt.prim{background:var(--g);color:#061006;border-color:transparent;font-weight:600;padding:0 26px}
+.bt.prim:hover{background:#4dff3a}
+.bt[aria-pressed="true"]{border-color:rgba(24,255,0,.5);color:var(--g)}
+
+.filtros{display:flex;gap:6px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--card);width:max-content;max-width:100%;overflow-x:auto}
+.filtros button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--tx2);white-space:nowrap;transition:background .2s,color .2s}
+.filtros button:hover{color:var(--tx)}
+.filtros button[aria-pressed="true"]{background:rgba(24,255,0,.12);color:var(--g)}
+.filtros em{font-style:normal;opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
+
+.dica{font-size:12px;color:var(--tx2);display:flex;gap:14px;flex-wrap:wrap}
+kbd{font:inherit;font-size:11px;border:1px solid var(--ln);border-radius:6px;padding:1px 6px;color:var(--tx)}
+
+.tiras{position:relative;display:grid;grid-auto-flow:column;grid-auto-columns:132px;gap:10px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity;
+  mask-image:linear-gradient(90deg,#000 85%,transparent);scrollbar-width:thin;scrollbar-color:rgba(232,255,228,.2) transparent}
+.tiras button{position:relative;scroll-snap-align:start;border-radius:12px;overflow:hidden;aspect-ratio:2/1;background:#111511;opacity:.55;transition:opacity .2s,transform .2s}
+.tiras button:hover{opacity:.9}
+.tiras button[aria-current="true"]{opacity:1;outline:2px solid var(--g);outline-offset:2px}
+.tiras img{width:100%;height:100%;object-fit:cover;display:block}
+.tiras span{position:absolute;left:6px;bottom:5px;font-size:10px;font-variant-numeric:tabular-nums;background:rgba(0,0,0,.6);padding:1px 6px;border-radius:999px}
+
+/* ---------- celular ---------- */
+.palco{perspective:1800px;display:flex;justify-content:center}
+.fone-box{width:calc(414px*var(--s));height:calc(868px*var(--s));position:relative}
+.fone{position:absolute;left:0;top:0;width:414px;height:868px;transform-origin:0 0;transform:scale(var(--s))}
+.giro{width:100%;height:100%;transform-style:preserve-3d;transition:transform .9s var(--ease)}
+.modo3d .giro{transform:rotateY(-16deg) rotateX(6deg) rotateZ(1deg)}
+.corpo{position:absolute;inset:0;border-radius:64px;padding:12px;
+  background:linear-gradient(145deg,#3a3f3b 0%,#1a1d1b 18%,#0e100f 50%,#24282a 82%,#4a504c 100%);
+  box-shadow:0 60px 120px -30px rgba(0,0,0,.9),0 30px 60px -20px rgba(24,255,0,.10),inset 0 0 0 1.5px rgba(255,255,255,.12),inset 0 0 0 5px #060706}
+.corpo::after{content:"";position:absolute;inset:0;border-radius:64px;pointer-events:none;
+  background:linear-gradient(115deg,rgba(255,255,255,.10) 0%,transparent 28%,transparent 70%,rgba(255,255,255,.05) 100%)}
+.bot{position:absolute;width:4px;border-radius:3px;background:#2a2e2c}
+.bot.a{left:-3px;top:170px;height:34px}.bot.b{left:-3px;top:225px;height:62px}.bot.c{left:-3px;top:300px;height:62px}.bot.d{right:-3px;top:250px;height:96px}
+.tela{position:relative;width:390px;height:844px;border-radius:52px;overflow:hidden;background:#EEF0EF;isolation:isolate}
+.ilha{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:122px;height:36px;border-radius:20px;background:#000;z-index:30}
+.status{position:absolute;top:0;left:0;right:0;height:54px;display:flex;justify-content:space-between;align-items:center;padding:6px 34px 0 42px;color:#fff;font-size:16px;font-weight:600;z-index:25;pointer-events:none}
+.status .ic{display:flex;gap:6px;align-items:center}
+.reflexo{position:absolute;inset:0;pointer-events:none;z-index:40;border-radius:52px;
+  background:linear-gradient(120deg,rgba(255,255,255,.08) 0%,rgba(255,255,255,0) 30%)}
+.rola{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;padding-bottom:40px}
+.rola::-webkit-scrollbar{display:none}
+
+/* app (tokens medidos do app do Club) */
+.app{font-family:'Manrope','Segoe UI Variable Text','Segoe UI',system-ui,sans-serif;color:#111513}
+.topo{background:linear-gradient(180deg,#134A2F,#0B2C1C);padding:62px 16px 96px;color:#fff;border-radius:0 0 28px 28px}
+.topo .lin{display:flex;align-items:center;gap:12px}
+.ib{width:40px;height:40px;border-radius:20px;background:#fff;color:#111513;display:grid;place-items:center;flex:none}
+.ib svg{width:18px;height:18px}
+.topo .tt{flex:1;line-height:1.15}
+.topo .tt b{display:flex;align-items:center;gap:7px;font-size:17px;font-weight:800;letter-spacing:-.01em}
+.topo .tt b img{width:14px;height:auto}
+.topo .tt small{font-size:12px;opacity:.8;font-weight:600}
+.cartao{margin:-84px 16px 0;background:#fff;border-radius:24px;padding:12px;box-shadow:0 12px 28px rgba(17,21,19,.08);position:relative;z-index:1}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:#F2F5F3;border-radius:16px;padding:4px;font-size:12px;font-weight:700;text-align:center}
+.seg span{padding:8px 0;border-radius:12px;color:#6A726D}
+.seg span.on{background:#fff;color:#111513;box-shadow:0 1px 3px rgba(17,21,19,.12)}
+.pts{display:flex;justify-content:space-between;align-items:center;margin:14px 4px 0;font-size:12px;color:#545C57;font-weight:600}
+.pts .ex{border:1px solid #E1E5E2;border-radius:13px;padding:4px 10px;color:#111513;font-weight:700}
+.val{margin:4px 4px 0;font-size:30px;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.val small{font-size:13px;font-weight:600;color:#6A726D;letter-spacing:0;margin-left:4px}
+.ganho{margin:0 4px;font-size:12px;font-weight:700;color:#276638}
+.atal{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:12px;text-align:center;font-size:11px;font-weight:700;color:#111513}
+.atal div{display:grid;justify-items:center;gap:4px}
+.atal i{width:62px;height:62px;border-radius:18px;background:linear-gradient(160deg,#EDF4EF,#D6E8DC);display:grid;place-items:center}
+.atal img{width:52px;height:52px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.22))}
+.plano{margin-top:12px;display:flex;align-items:center;gap:8px;background:#F2F5F3;border-radius:22px;padding:6px 6px 6px 6px;font-size:12px;font-weight:700;color:#545C57}
+.plano .selo{background:linear-gradient(90deg,#1F7A43,#1F8A4C);color:#fff;border-radius:16px;padding:6px 10px;font-weight:800}
+.plano .seta{margin-left:auto;width:30px;height:30px;border-radius:15px;background:#338449;display:grid;place-items:center;color:#fff}
+.plano .seta svg{width:14px;height:14px}
+
+/* vitrine de banners */
+.vitrine{position:relative;margin:-10px 16px 0;height:179px;z-index:3;touch-action:pan-y;cursor:grab}
+.vitrine .bn{position:absolute;inset:0;width:100%;height:100%;display:block;will-change:transform,opacity;
+  filter:drop-shadow(0 14px 18px rgba(6,40,20,.28))}
+.vitrine .bn.entra{animation:entra .62s var(--ease) both}
+.vitrine .bn.sai{animation:sai .42s cubic-bezier(.4,0,1,1) both}
+.vitrine .bn.entra.vol{animation-name:entraV}.vitrine .bn.sai.vol{animation-name:saiV}
+@keyframes entra{from{opacity:0;transform:translateX(36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes sai{to{opacity:0;transform:translateX(-36px) scale(.97)}}
+@keyframes entraV{from{opacity:0;transform:translateX(-36px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes saiV{to{opacity:0;transform:translateX(36px) scale(.97)}}
+.vitrine.arrasta .bn{animation:none!important}
+.pag{display:flex;align-items:center;justify-content:center;gap:10px;margin:12px 0 0}
+.pag .tr{width:120px;height:4px;border-radius:2px;background:#DCE2DE;overflow:hidden}
+.pag .tr i{display:block;height:100%;width:100%;background:#338449;transform-origin:0 50%;transform:scaleX(0)}
+.pag .tr i.corre{animation:corre var(--dur,4s) linear both}
+@keyframes corre{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.pag b{font-size:11px;font-weight:800;color:#545C57;font-variant-numeric:tabular-nums;min-width:52px;text-align:center}
+
+.sec{margin:22px 16px 0}
+.sec h3{font-size:16px;font-weight:800;letter-spacing:-.01em;margin-bottom:10px}
+.pres{background:#fff;border-radius:22px;padding:14px;box-shadow:0 1px 2px rgba(17,21,19,.05),0 4px 14px rgba(17,21,19,.05)}
+.pres .ln{display:flex;gap:10px;align-items:center;font-size:13px;font-weight:800}
+.pres .ln small{display:block;font-size:11px;color:#6A726D;font-weight:600}
+.fogo{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 50% 70%,#FFD36B,#F28C28 60%,#E0521C);flex:none}
+.dias{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:12px 0;text-align:center;font-size:10px;font-weight:700;color:#6A726D}
+.dias div{border:1px solid #E1E5E2;border-radius:12px;padding:8px 0;display:grid;gap:3px;justify-items:center}
+.dias div.ok i{background:#338449}
+.dias div.hj{border:1.5px solid #BFE0C9}
+.dias div.ou{background:linear-gradient(#FFF7DE,#FFE9A8);border-color:#F2C14E;color:#6B4200}
+.dias i{width:18px;height:18px;border-radius:50%;background:#E1E5E2}
+.dias div.hj i,.dias div.ou i{background:#F2C14E}
+.botao{height:46px;border-radius:23px;background:#338449;color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center;box-shadow:0 10px 16px -10px rgba(10,70,35,.55),inset 0 1px 0 rgba(255,255,255,.3)}
+.abas{display:grid;grid-template-columns:repeat(3,1fr);background:#fff;border-radius:18px;padding:4px;font-size:12px;font-weight:700;text-align:center;box-shadow:inset 0 0 0 1px #E3E8E4}
+.abas span{padding:9px 0;border-radius:14px;color:#6A726D}
+.abas span.on{background:#F2F5F3;color:#111513}
+.premios{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.premios div{height:150px;border-radius:22px;background:linear-gradient(160deg,#45B574,#23874D 40%,#155F35);color:#fff;padding:12px;display:flex;flex-direction:column;justify-content:flex-end;font-size:13px;font-weight:800;line-height:1.2}
+.premios div small{font-size:10px;font-weight:600;opacity:.8}
+.premios div span{align-self:flex-start;background:#fff;color:#0D4426;border-radius:13px;padding:3px 8px;font-size:10px;margin-bottom:auto}
+.home-ind{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;border-radius:3px;background:#111513;opacity:.85;z-index:30}
+
+.rodape{grid-column:1/-1;font-size:12px;color:var(--tx2);text-align:center;margin-top:-8px}
+
+/* ---------- responsivo ---------- */
+@media (max-width:1020px){
+  .wrap{grid-template-columns:1fr;justify-items:center;gap:28px}
+  .palco{order:-1}
+  .painel{width:min(560px,100%)}
+  h1{font-size:30px}
+  .contador b{font-size:56px}
+}
+@media (max-width:520px){
+  .wrap{padding-top:16px}
+  .dica span:first-child{display:none}
+  .bt{height:48px;padding:0 16px}
+  .controles .bt.txt span{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .modo3d .giro{transform:none}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section class="painel" aria-label="Controles do mockup">
+    <div>
+      <p class="kicker">iGreen Club · banners do app</p>
+      <h1 style="margin-top:14px">Cada banner na home<br><span>do jeito que o cliente vê.</span></h1>
+    </div>
+
+    <div class="contador" aria-live="polite"><b id="num">001</b><i>/ <span id="tot">130</span></i></div>
+
+    <div class="info" id="info">
+      <p class="k" id="ik"></p>
+      <p class="fr" id="ifr"></p>
+      <div class="meta"><span class="chip cta" id="icta"></span><span class="chip" id="inome"></span></div>
+    </div>
+
+    <div class="controles">
+      <button class="bt" id="ant" aria-label="Banner anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="bt prim" id="prox" aria-label="Próximo banner">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
+      <button class="bt txt" id="play" aria-pressed="false" aria-label="Passar sozinho"><svg id="icplay" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg><span>Passar sozinho</span></button>
+      <button class="bt txt" id="vista" aria-pressed="true" aria-label="Alternar celular em 3D ou de frente"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 18.5h4"/></svg><span>3D</span></button>
+    </div>
+
+    <div class="filtros" role="group" aria-label="Filtrar por lote" id="filtros">
+      <button data-l="0" aria-pressed="true">Todos<em>130</em></button>
+      <button data-l="1" aria-pressed="false">Lote 1<em>6</em></button>
+      <button data-l="2" aria-pressed="false">Lote 2<em>10</em></button>
+      <button data-l="3" aria-pressed="false">Lote 3<em>114</em></button>
+    </div>
+
+    <div class="tiras" id="tiras" aria-label="Todos os banners"></div>
+
+    <p class="dica"><span><kbd>←</kbd> <kbd>→</kbd> trocar</span><span><kbd>Espaço</kbd> passar sozinho</span><span>No celular: arraste o banner</span></p>
+  </section>
+
+  <section class="palco modo3d" id="palco" aria-label="Celular com a home do iGreen Club">
+    <div class="fone-box"><div class="fone"><div class="giro">
+      <div class="corpo">
+        <i class="bot a"></i><i class="bot b"></i><i class="bot c"></i><i class="bot d"></i>
+        <div class="tela">
+          <div class="ilha"></div>
+          <div class="status"><span>9:41</span><span class="ic">
+            <svg width="18" height="12" viewBox="0 0 18 12" fill="#fff"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3.5" fill="none" stroke="#fff" opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#fff"/><rect x="23.5" y="4" width="1.5" height="4" rx=".75" fill="#fff" opacity=".5"/></svg>
+          </span></div>
+          <div class="rola app">
+            <div class="topo">
+              <div class="lin">
+                <span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+                <div class="tt"><b><img src="img/marca/icone-branco.svg" alt="" width="14" height="19">iGreen Club</b><small>Plano Club+ · em dia</small></div>
+                <span class="ib"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.3a2.6 2.6 0 0 1 5 .9c0 1.7-2.5 2.2-2.5 3.8M12 17.2v.1" stroke-linecap="round"/></svg></span>
+              </div>
+            </div>
+            <div class="cartao">
+              <div class="seg"><span class="on">Pontos</span><span>Números da sorte</span></div>
+              <div class="pts"><span>Seus Green Points</span><span class="ex">Extrato ›</span></div>
+              <p class="val">2.840<small>pontos</small></p>
+              <p class="ganho">+320 em dezembro</p>
+              <div class="atal">
+                <div><i><img src="img/icones/presente.webp" alt="" width="52" height="52"></i>Trocar</div>
+                <div><i><img src="img/icones/ticket.webp" alt="" width="52" height="52"></i>Sorteios</div>
+                <div><i><img src="img/icones/trofeu.webp" alt="" width="52" height="52"></i>Missões</div>
+                <div><i><img src="img/icones/cupom.webp" alt="" width="52" height="52"></i>Descontos</div>
+              </div>
+              <div class="plano"><span class="selo">Club+</span>No Premium, +20 números<span class="seta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></span></div>
+            </div>
+
+            <div class="vitrine" id="vitrine" aria-roledescription="carrossel" aria-label="Banner da home">
+              <img class="bn" id="bn0" src="img/banners/b001.webp" alt="" width="720" height="360" fetchpriority="high" draggable="false">
+            </div>
+            <div class="pag"><div class="tr"><i id="barra"></i></div><b id="pagn">1 / 130</b></div>
+
+            <div class="sec">
+              <h3>Presente do dia</h3>
+              <div class="pres">
+                <div class="ln"><span class="fogo"></span><div>4 dias seguidos<small>Amanhã o presente vale +50</small></div></div>
+                <div class="dias">
+                  <div class="ok"><i></i>+5</div><div class="ok"><i></i>+5</div><div class="ok"><i></i>+10</div><div class="ok"><i></i>+10</div><div class="hj"><i></i>Hoje</div><div class="ou"><i></i>+50</div>
+                </div>
+                <div class="botao">Pegar +15 de hoje</div>
+              </div>
+            </div>
+            <div class="sec">
+              <div class="abas"><span class="on">Sorteios</span><span>Missões</span><span>Trocas</span></div>
+            </div>
+            <div class="sec">
+              <h3>Próximos sorteios</h3>
+              <div class="premios">
+                <div><span>Faltam 6 dias</span>BYD Dolphin Mini 0 km<small>1º sorteio</small></div>
+                <div><span>Faltam 13 dias</span>R$ 25 mil em ouro<small>2º sorteio</small></div>
+              </div>
+            </div>
+          </div>
+          <div class="home-ind"></div>
+          <div class="reflexo"></div>
+        </div>
+      </div>
+    </div></div></div>
+  </section>
+
+  <p class="rodape">Tela do app montada com os dados de demonstração do protótipo aprovado do Club. Os banners são os 130 do Figma, exportados em 720×360 com a pessoa saindo do card.</p>
+</main>
+
+<script>
+// [kicker, frase, cta, nome] — gerado de banners.json
+const B = /*DADOS*/[["PRÊMIO DO DIA", "Hoje o iPhone pode ser seu.", "Quero concorrer", "Banner 01"], ["PRÊMIO DO MÊS", "Um BYD Dolphin todo mês.", "Ver o sorteio", "Banner 02"], ["SAÚDE", "Até 30% de desconto na farmácia.", "Ver farmácias", "Banner 03"], ["SE VOCÊ GANHAR", "Ganhou? A gente te avisa.", "Como funciona", "Banner 04"], ["DESCONTOS", "Mais de 190 marcas com desconto.", "Ver as marcas", "Banner 05"], ["PRÊMIO DO DOMINGO", "Domingo tem moto elétrica nova.", "Quero concorrer", "Banner 06"], ["PREMIUM", "30 números da sorte por mês.", "Quero ser Premium", "Banner 07"], ["CONTA DE LUZ", "+10 números", "Ver meus números", "Banner 08"], ["PRÊMIO DO MÊS", "O próximo BYD pode ser o seu.", "Ver o sorteio", "Banner 09"], ["NÚMEROS DA SORTE", "Mais iGreen, mais números.", "Aumentar chances", "Banner 10"], ["MISSÃO DA SEMANA", "Indique 3 amigos, ganhe 300 pontos.", "Indicar agora", "Banner 11"], ["CUPONS", "Seu cupom já está no app.", "Ver meus cupons", "Banner 12"], ["TELEMEDICINA", "Médico por vídeo, a qualquer hora.", "Consultar agora", "Banner 13"], ["TELEMEDICINA", "Febre de madrugada? Médico por vídeo.", "Consultar agora", "Banner 14"], ["PET", "Desconto também para o seu pet.", "Ver lojas pet", "Banner 15"], ["CLUB+", "Club+ por R$ 19,90 por mês.", "Conhecer o Club+", "Banner 16"], ["SUPLEMENTOS", "Treino em dia, gasto menor.", "Ver desconto", "L3-001"], ["MISSÃO DA SEMANA", "Indicou a amiga? Ganhou pontos.", "Indicar agora", "L3-002"], ["AUTOMOTIVO", "Até 30% no aluguel de carro da Movida.", "Ver locadoras", "L3-003"], ["AUTOMOTIVO", "Pé na estrada, menos pedágio.", "Ver Sem Parar", "L3-004"], ["AUTOMOTIVO", "Quem roda muito economiza mais.", "Ver parceiros", "L3-005"], ["AUTOMOTIVO", "Até 90% no Sem Parar, com o Club.", "Ver Sem Parar", "L3-006"], ["COMBUSTÍVEL", "Abasteceu, economizou.", "Ver desconto", "L3-007"], ["BELEZA", "Visual em dia por menos.", "Ver marcas", "L3-008"], ["ESTÉTICA", "Cuidar de você custa menos.", "Ver clínicas", "L3-009"], ["BELEZA", "Até 30% no O Boticário, com o Club.", "Ver O Boticário", "L3-010"], ["BELEZA", "Cachos bem cuidados.", "Ver desconto", "L3-011"], ["PRÊMIO DO MÊS", "Um BYD na sua garagem.", "Ver o sorteio", "L3-012"], ["PRÊMIO DO MÊS", "A chave pode ser sua.", "Quero concorrer", "L3-013"], ["PRÊMIO DO MÊS", "A próxima viagem pode ser de BYD.", "Ver o sorteio", "L3-014"], ["PRÊMIOS", "Prêmio de verdade.", "Quero concorrer", "L3-015"], ["PRÊMIO DO MÊS", "Imagina dirigir um BYD novo.", "Ver o sorteio", "L3-016"], ["SUPERMERCADO", "Feira e mercado por menos.", "Ver mercados", "L3-017"], ["CINEMA", "Até 60% nas 12 maiores redes de cinema do país.", "Ver cinemas", "L3-018"], ["CINEMA", "Cinema com a família toda.", "Ver cinemas", "L3-019"], ["CINEMA", "Sessão de hoje com desconto.", "Ver cinemas", "L3-020"], ["SAÚDE", "Até 70% na Droga Raia e na Drogasil.", "Ver farmácias", "L3-021"], ["SORTEIOS", "Esse mês pode ser você.", "Ver sorteios", "L3-022"], ["IPHONE DO DIA", "Celular novo todo dia.", "Quero concorrer", "L3-023"], ["COMÉRCIO", "Relógio novo com desconto.", "Ver desconto", "L3-024"], ["CONTA DE LUZ", "O clube se paga. O prêmio é lucro.", "Cadastrar a luz", "L3-025"], ["CONTA DE LUZ", "Cadastre a luz e saia no lucro.", "Cadastrar a luz", "L3-026"], ["CONTA DE LUZ", "Até 20% de desconto na conta de luz.", "Como funciona", "L3-027"], ["EDUCAÇÃO", "Até 90% em faculdades, pós e idiomas.", "Ver faculdades", "L3-028"], ["EDUCAÇÃO", "Estudar à noite custa menos.", "Ver cursos", "L3-029"], ["EDUCAÇÃO", "Do vestibular à formatura.", "Ver faculdades", "L3-030"], ["IDIOMAS", "Inglês online por menos.", "Ver idiomas", "L3-031"], ["EDUCAÇÃO", "Mensalidade mais leve.", "Ver faculdades", "L3-032"], ["EDUCAÇÃO", "Faculdade com desconto.", "Ver todas", "L3-033"], ["SE VOCÊ GANHAR", "Ganhou? A família vibra.", "Como funciona", "L3-034"], ["RESULTADO", "Quando o número é o seu.", "Ver resultados", "L3-035"], ["PRÊMIO SEGURO", "Prêmio sem pegadinha.", "Ver regulamento", "L3-036"], ["IPHONE DO DIA", "Chegou o iPhone novo.", "Quero concorrer", "L3-037"], ["SORTEIOS", "Ganhador de verdade.", "Ver resultados", "L3-038"], ["DELIVERY", "Pediu, chegou, economizou.", "Ver restaurantes", "L3-039"], ["GASTRONOMIA", "Almoço em família.", "Ver restaurantes", "L3-040"], ["GASTRONOMIA", "Hambúrguer com os amigos.", "Ver restaurantes", "L3-041"], ["PIZZA", "Até 30% na Domino's, com o Club.", "Ver Domino's", "L3-042"], ["VINHOS", "Vinho em casa por menos.", "Ver vinhos", "L3-043"], ["DESCONTOS", "Comprou, economizou.", "Ver as marcas", "L3-044"], ["IPHONE DO DIA", "Um iPhone novo por dia.", "Quero concorrer", "L3-045"], ["IPHONE DO DIA", "Já pensou ele chegando aí?", "Ver o sorteio", "L3-046"], ["IPHONE DO DIA", "Todo dia, um iPhone novo.", "Quero concorrer", "L3-047"], ["IPHONE DO DIA", "Ganhou um iPhone!", "Ver o sorteio", "L3-048"], ["IPHONE DO DIA", "Café da manhã com iPhone novo.", "Quero concorrer", "L3-049"], ["IPHONE DO DIA", "Primeira selfie no iPhone novo.", "Quero concorrer", "L3-050"], ["LAZER", "Até 60% no Hot Park, com o Club.", "Ver parques", "L3-051"], ["LAZER", "Parque com as crianças.", "Ver parques", "L3-052"], ["LAZER", "Fim de semana de resort.", "Ver resorts", "L3-053"], ["LAZER", "Passeio de domingo.", "Ver passeios", "L3-054"], ["LAZER", "Dia de bicho de perto.", "Ver passeios", "L3-055"], ["LOJA VIRTUAL", "Eletro novo na sua casa.", "Ver lojas", "L3-056"], ["PRESENTES", "Até 30% na Giuliana Flores, com o Club.", "Ver flores", "L3-057"], ["LOJA VIRTUAL", "Seu Stanley com desconto.", "Ver Stanley", "L3-058"], ["CASA", "Cozinha nova por menos.", "Ver lojas", "L3-059"], ["LOJA VIRTUAL", "Chegou o pedido!", "Ver lojas", "L3-060"], ["ESPORTE", "Tênis de corrida com desconto.", "Ver marcas", "L3-061"], ["MODA", "Shopping de mãe e filha.", "Ver lojas", "L3-062"], ["MODA", "Até 80% na Dafiti, com o Club.", "Ver Dafiti", "L3-063"], ["MODA", "Roupa nova por menos.", "Ver lojas", "L3-064"], ["MODA", "Tênis novo por menos.", "Ver marcas", "L3-065"], ["ÓTICA", "Até 30% na Óticas Diniz, com o Club.", "Ver óticas", "L3-066"], ["PRÊMIOS", "Prêmio que brilha.", "Ver prêmios", "L3-067"], ["PRÊMIO EM OURO", "Ouro de verdade no seu nome.", "Ver prêmios", "L3-068"], ["PRÊMIO EM OURO", "Tem ouro no sorteio.", "Ver prêmios", "L3-069"], ["PRÊMIO EM OURO", "Ouro puro, prêmio real.", "Quero concorrer", "L3-070"], ["PRÊMIO EM OURO", "Ouro na mesa da família.", "Ver prêmios", "L3-071"], ["PRÊMIO EM OURO", "Imagina ter isso na mão.", "Quero concorrer", "L3-072"], ["SE VOCÊ GANHAR", "Prêmio de verdade.", "Como funciona", "L3-073"], ["DESCONTOS", "Desconto no dia a dia.", "Ver as marcas", "L3-074"], ["GASTRONOMIA", "Jantar a dois por menos.", "Ver restaurantes", "L3-075"], ["NÚMEROS DA SORTE", "Seus números estão no app.", "Ver meus números", "L3-076"], ["SAÚDE", "Sorriso em dia.", "Ver saúde", "L3-077"], ["FARMÁCIAS", "Farmácia com desconto.", "Ver farmácias", "L3-078"], ["LABORATÓRIOS", "Exame com desconto.", "Ver laboratórios", "L3-079"], ["FARMÁCIAS", "Remédio do mês mais barato.", "Ver farmácias", "L3-080"], ["SAÚDE", "Saúde em dia com o Club.", "Ver saúde", "L3-081"], ["LABORATÓRIOS", "Até 70% em exames, como no Labs A+.", "Ver laboratórios", "L3-082"], ["FARMÁCIAS", "Farmácia com a pequena junto.", "Ver farmácias", "L3-083"], ["ÓTICA", "Óculos novos para a escola.", "Ver óticas", "L3-084"], ["SERVIÇOS", "Mandar pacote custa menos.", "Ver Loggi", "L3-085"], ["SERVIÇOS", "Roupa limpa por menos.", "Ver lavanderias", "L3-086"], ["PRÊMIO DO MÊS", "Esse BYD é seu!", "Quero concorrer", "L3-087"], ["PARCEIROS", "Mostrou o app, ganhou desconto.", "Ver parceiros", "L3-088"], ["EDUCAÇÃO", "Faculdade cabe no bolso.", "Ver faculdades", "L3-089"], ["PRÊMIOS", "Presente pra quem é Club.", "Ver prêmios", "L3-090"], ["SAÚDE", "Farmácia com desconto.", "Ver farmácias", "L3-091"], ["GANHADORES", "A próxima história é sua.", "Ver resultados", "L3-092"], ["IPHONE DO DIA", "iPhone todo dia. Sério.", "Quero concorrer", "L3-093"], ["LAZER", "Bora pro parque?", "Ver parques", "L3-094"], ["SUPERMERCADO", "Compra do mês com desconto.", "Ver mercados", "L3-095"], ["PRÊMIO EM OURO", "Ouro também no sorteio.", "Ver prêmios", "L3-096"], ["CLIENTE IGREEN", "Cliente iGreen tem Club.", "Conhecer o Club", "L3-097"], ["TELEMEDICINA", "Médico 24h, por vídeo.", "Ver telemedicina", "L3-098"], ["TURISMO", "Viajar de ônibus por menos.", "Ver viagens", "L3-099"], ["RESULTADO", "Domingo é dia de resultado.", "Ver resultados", "L3-100"], ["LOTERIA FEDERAL", "Seu número na Loteria Federal.", "Como funciona", "L3-101"], ["SE VOCÊ GANHAR", "Imagina receber essa notícia.", "Como funciona", "L3-102"], ["SUPERMERCADO", "Atacarejo com desconto.", "Ver mercados", "L3-103"], ["SUPERMERCADO", "Na hora de pagar, desconto.", "Ver mercados", "L3-104"], ["SUPERMERCADO", "Feira da semana mais barata.", "Ver mercados", "L3-105"], ["TELEMEDICINA", "Dúvida de saúde? Médico por vídeo.", "Consultar agora", "L3-106"], ["TELEMEDICINA", "Passou mal de madrugada?", "Consultar agora", "L3-107"], ["TELEMEDICINA", "Médico sem sair de casa.", "Ver telemedicina", "L3-108"], ["SAÚDE", "Consultou, foi à farmácia.", "Ver saúde", "L3-109"], ["TELEMEDICINA", "Consulta no intervalo.", "Consultar agora", "L3-110"], ["TURISMO", "Viajar custa menos.", "Ver viagens", "L3-111"], ["HOTÉIS", "Hotel com desconto.", "Ver hotéis", "L3-112"], ["TURISMO", "Até 20% na Buser, com o Club.", "Ver passagens", "L3-113"], ["TURISMO", "Férias na praia por menos.", "Ver viagens", "L3-114"]];
+const N = B.length, lote = i => i < 6 ? 1 : i < 16 ? 2 : 3;
+const $ = id => document.getElementById(id);
+const pad = n => String(n).padStart(3, '0');
+const src = i => 'img/banners/b' + pad(i + 1) + '.webp';
+const reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let atual = 0, filtro = 0, lista = B.map((_, i) => i), auto = null, DUR = 4000;
+const vit = $('vitrine'), barra = $('barra');
+$('tot').textContent = N;
+
+// ---------- miniaturas ----------
+const frag = document.createDocumentFragment();
+B.forEach((b, i) => {
+  const t = document.createElement('button');
+  t.dataset.i = i; t.dataset.l = lote(i);
+  t.setAttribute('aria-label', 'Banner ' + (i + 1) + ': ' + b[1]);
+  t.innerHTML = '<img src="img/mini/m' + pad(i + 1) + '.webp" alt="" width="132" height="66" loading="lazy" decoding="async"><span>' + pad(i + 1) + '</span>';
+  frag.appendChild(t);
+});
+$('tiras').appendChild(frag);
+$('tiras').addEventListener('click', e => { const t = e.target.closest('button'); if (t) { ir(+t.dataset.i); paraAuto(); } });
+
+// ---------- troca ----------
+let pedido = 0;
+function mostra(i, volta) {
+  const meu = ++pedido;
+  const novo = new Image(720, 360);
+  novo.className = 'bn'; novo.alt = B[i][1]; novo.draggable = false; novo.decoding = 'async'; novo.src = src(i);
+  const entra = () => {
+    if (meu !== pedido) return;                       // clique mais novo já pediu outro banner
+    vit.querySelectorAll('.bn.sai').forEach(v => v.remove());
+    const velho = vit.querySelector('.bn');
+    vit.appendChild(novo);
+    if (!reduz) { novo.classList.add('entra'); if (volta) novo.classList.add('vol'); }
+    if (velho) {
+      if (reduz) velho.remove();
+      else {
+        velho.classList.add('sai'); if (volta) velho.classList.add('vol');
+        const tira = () => velho.remove();
+        velho.addEventListener('animationend', tira, { once: true }); setTimeout(tira, 600);
+      }
+    }
+  };
+  novo.decode ? novo.decode().then(entra, entra) : entra();
+  [1, -1, 2].forEach(d => { const j = lista[(lista.indexOf(i) + d + lista.length) % lista.length]; new Image().src = src(j); });
+}
+function texto(i) {
+  const b = B[i], inf = $('info');
+  $('num').textContent = pad(i + 1);
+  $('ik').textContent = b[0]; $('ifr').textContent = b[1]; $('icta').textContent = b[2] + ' →';
+  $('inome').textContent = (lote(i) === 3 ? 'Lote 3 · ' : 'Lote ' + lote(i) + ' · ') + b[3];
+  inf.classList.remove('troca'); void inf.offsetWidth; inf.classList.add('troca');
+  $('pagn').textContent = (lista.indexOf(i) + 1) + ' / ' + lista.length;
+  document.querySelectorAll('#tiras button[aria-current]').forEach(t => t.removeAttribute('aria-current'));
+  const t = document.querySelector('#tiras button[data-i="' + i + '"]');
+  if (t) {
+    t.setAttribute('aria-current', 'true');
+    const tr = $('tiras'), alvo = t.offsetLeft - tr.clientWidth / 2 + t.offsetWidth / 2;
+    tr.scrollTo({ left: alvo, behavior: reduz ? 'auto' : 'smooth' });  // só rola a faixa, nunca a página
+  }
+}
+function ir(i, volta) {
+  if (i === atual && vit.querySelector('.bn')) { texto(i); return; }
+  if (volta === undefined) volta = lista.indexOf(i) < lista.indexOf(atual);
+  atual = i; mostra(i, volta); texto(i); reiniciaBarra();
+}
+function passo(d) { const k = lista.indexOf(atual); ir(lista[(k + d + lista.length) % lista.length], d < 0); }
+
+// ---------- passar sozinho ----------
+// o relógio é o setTimeout; a barra só mostra o tempo (com movimento reduzido ela fica parada, a troca continua a cada 4 s)
+let relogio = 0;
+function reiniciaBarra() {
+  clearTimeout(relogio);
+  barra.classList.remove('corre'); barra.style.transform = auto ? '' : 'scaleX(0)';
+  if (auto) {
+    void barra.offsetWidth; barra.style.setProperty('--dur', DUR + 'ms'); barra.classList.add('corre');
+    relogio = setTimeout(() => { if (auto) passo(1); }, DUR);
+  }
+}
+function ligaAuto() { auto = true; $('play').setAttribute('aria-pressed', 'true'); $('icplay').innerHTML = '<path d="M7 5h4v14H7zM13 5h4v14h-4z"/>'; reiniciaBarra(); }
+function paraAuto() { if (!auto) return; auto = null; $('play').setAttribute('aria-pressed', 'false'); $('icplay').innerHTML = '<path d="M8 5v14l11-7z"/>'; reiniciaBarra(); }
+$('play').onclick = () => auto ? paraAuto() : ligaAuto();
+$('prox').onclick = () => { passo(1); };
+$('ant').onclick = () => { passo(-1); };
+document.addEventListener('visibilitychange', () => { if (document.hidden) paraAuto(); });
+
+// ---------- teclado ----------
+addEventListener('keydown', e => {
+  if (e.target.closest('input,textarea')) return;
+  if (e.key === 'ArrowRight') { passo(1); e.preventDefault(); }
+  else if (e.key === 'ArrowLeft') { passo(-1); e.preventDefault(); }
+  else if (e.key === ' ' && !e.target.closest('button')) { auto ? paraAuto() : ligaAuto(); e.preventDefault(); }
+});
+
+// ---------- arrastar no celular ----------
+let x0 = null, dx = 0;
+vit.addEventListener('pointerdown', e => { x0 = e.clientX; dx = 0; vit.setPointerCapture(e.pointerId); vit.classList.add('arrasta'); });
+vit.addEventListener('pointermove', e => {
+  if (x0 === null) return; dx = (e.clientX - x0) / parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--s') || 1);
+  const b = vit.querySelector('.bn:not(.sai)'); if (b) b.style.transform = 'translateX(' + dx + 'px)';
+});
+const solta = () => {
+  if (x0 === null) return; x0 = null; vit.classList.remove('arrasta');
+  const b = vit.querySelector('.bn:not(.sai)'); if (b) b.style.transform = '';
+  if (Math.abs(dx) > 50) { passo(dx < 0 ? 1 : -1); paraAuto(); }
+};
+vit.addEventListener('pointerup', solta); vit.addEventListener('pointercancel', solta);
+
+// ---------- filtros ----------
+$('filtros').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  filtro = +b.dataset.l;
+  $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  lista = B.map((_, i) => i).filter(i => !filtro || lote(i) === filtro);
+  document.querySelectorAll('#tiras button').forEach(t => t.hidden = filtro && +t.dataset.l !== filtro);
+  $('tiras').scrollLeft = 0;
+  ir(lista.includes(atual) ? atual : lista[0], false);
+});
+
+// ---------- vista 3D / frente ----------
+$('vista').onclick = () => { const on = $('palco').classList.toggle('modo3d'); $('vista').setAttribute('aria-pressed', on); $('vista').querySelector('span').textContent = on ? '3D' : 'De frente'; };
+
+// ---------- escala do celular ----------
+let rq = 0;
+function escala() {
+  cancelAnimationFrame(rq);
+  rq = requestAnimationFrame(() => {
+    const largo = innerWidth > 1020;
+    const s = Math.min(1, (innerHeight - (largo ? 64 : 120)) / 868, (innerWidth - 32) / 414);
+    document.documentElement.style.setProperty('--s', Math.max(.55, s).toFixed(3));
+  });
+}
+addEventListener('resize', escala); escala();
+if (innerWidth <= 1020) { $('palco').classList.remove('modo3d'); $('vista').setAttribute('aria-pressed', 'false'); $('vista').querySelector('span').textContent = 'De frente'; }
+ir(0, false);
+</script>
+</body>
+</html>
