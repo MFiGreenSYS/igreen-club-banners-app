@@ -51,11 +51,10 @@ h1 span{color:var(--tx2)}
 .bt.prim:hover{background:#4dff3a}
 .bt[aria-pressed="true"]{border-color:rgba(24,255,0,.5);color:var(--g)}
 
-.filtros{display:flex;gap:6px;padding:5px;border:1px solid var(--ln);border-radius:999px;background:var(--card);width:max-content;max-width:100%;overflow-x:auto;scrollbar-width:none}
-.filtros::-webkit-scrollbar{display:none}
-.filtros button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--tx2);white-space:nowrap;transition:background .2s,color .2s}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{height:36px;padding:0 14px;border-radius:999px;font-size:13px;color:var(--tx2);white-space:nowrap;border:1px solid var(--ln);background:var(--card);transition:background .2s,color .2s,border-color .2s}
 .filtros button:hover{color:var(--tx)}
-.filtros button[aria-pressed="true"]{background:rgba(24,255,0,.12);color:var(--g)}
+.filtros button[aria-pressed="true"]{background:rgba(24,255,0,.12);border-color:rgba(24,255,0,.4);color:var(--g)}
 .filtros em{font-style:normal;opacity:.6;margin-left:4px;font-variant-numeric:tabular-nums}
 
 
@@ -196,8 +195,8 @@ h1 span{color:var(--tx2)}
 /* ---------- responsivo ---------- */
 @media (max-width:1180px){
   h1{font-size:clamp(28px,3.4vw,40px)}
-  .filtros{gap:2px}
-  .filtros button{padding:0 9px;font-size:12px}
+  .filtros{gap:6px}
+  .filtros button{padding:0 11px;font-size:12px;height:34px}
 }
 @media (max-width:760px){
   .wrap{grid-template-columns:1fr;justify-items:center;gap:28px}
@@ -239,12 +238,7 @@ h1 span{color:var(--tx2)}
       <button class="bt prim" id="prox" aria-label="Próximo banner">Próximo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
 
-    <div class="filtros" role="group" aria-label="Filtrar por lote" id="filtros">
-      <button data-l="0" aria-pressed="true">Todos<em>130</em></button>
-      <button data-l="1" aria-pressed="false">Lote 1<em>6</em></button>
-      <button data-l="2" aria-pressed="false">Lote 2<em>10</em></button>
-      <button data-l="3" aria-pressed="false">Lote 3<em>114</em></button>
-    </div>
+    <div class="filtros" role="group" aria-label="Filtrar por setor" id="filtros"></div>
 
     <div class="tiras" id="tiras" aria-label="Todos os banners"></div>
   </section>
@@ -336,7 +330,21 @@ h1 span{color:var(--tx2)}
 <script>
 // [kicker, frase, cta, nome] — gerado de banners.json
 const B = /*DADOS*/[["PRÊMIO DO DIA", "Hoje o iPhone pode ser seu.", "Quero concorrer", "Banner 01"], ["PRÊMIO DO MÊS", "Um BYD Dolphin todo mês.", "Ver o sorteio", "Banner 02"], ["SAÚDE", "Até 30% de desconto na farmácia.", "Ver farmácias", "Banner 03"], ["SE VOCÊ GANHAR", "Ganhou? A gente te avisa.", "Como funciona", "Banner 04"], ["DESCONTOS", "Mais de 190 marcas com desconto.", "Ver as marcas", "Banner 05"], ["PRÊMIO DO DOMINGO", "Domingo tem moto elétrica nova.", "Quero concorrer", "Banner 06"], ["PREMIUM", "30 números da sorte por mês.", "Quero ser Premium", "Banner 07"], ["CONTA DE LUZ", "+10 números", "Ver meus números", "Banner 08"], ["PRÊMIO DO MÊS", "O próximo BYD pode ser o seu.", "Ver o sorteio", "Banner 09"], ["NÚMEROS DA SORTE", "Mais iGreen, mais números.", "Aumentar chances", "Banner 10"], ["MISSÃO DA SEMANA", "Indique 3 amigos, ganhe 300 pontos.", "Indicar agora", "Banner 11"], ["CUPONS", "Seu cupom já está no app.", "Ver meus cupons", "Banner 12"], ["TELEMEDICINA", "Médico por vídeo, a qualquer hora.", "Consultar agora", "Banner 13"], ["TELEMEDICINA", "Febre de madrugada? Médico por vídeo.", "Consultar agora", "Banner 14"], ["PET", "Desconto também para o seu pet.", "Ver lojas pet", "Banner 15"], ["CLUB+", "Club+ por R$ 19,90 por mês.", "Conhecer o Club+", "Banner 16"], ["SUPLEMENTOS", "Treino em dia, gasto menor.", "Ver desconto", "L3-001"], ["MISSÃO DA SEMANA", "Indicou a amiga? Ganhou pontos.", "Indicar agora", "L3-002"], ["AUTOMOTIVO", "Até 30% no aluguel de carro da Movida.", "Ver locadoras", "L3-003"], ["AUTOMOTIVO", "Pé na estrada, menos pedágio.", "Ver Sem Parar", "L3-004"], ["AUTOMOTIVO", "Quem roda muito economiza mais.", "Ver parceiros", "L3-005"], ["AUTOMOTIVO", "Até 90% no Sem Parar, com o Club.", "Ver Sem Parar", "L3-006"], ["COMBUSTÍVEL", "Abasteceu, economizou.", "Ver desconto", "L3-007"], ["BELEZA", "Visual em dia por menos.", "Ver marcas", "L3-008"], ["ESTÉTICA", "Cuidar de você custa menos.", "Ver clínicas", "L3-009"], ["BELEZA", "Até 30% no O Boticário, com o Club.", "Ver O Boticário", "L3-010"], ["BELEZA", "Cachos bem cuidados.", "Ver desconto", "L3-011"], ["PRÊMIO DO MÊS", "Um BYD na sua garagem.", "Ver o sorteio", "L3-012"], ["PRÊMIO DO MÊS", "A chave pode ser sua.", "Quero concorrer", "L3-013"], ["PRÊMIO DO MÊS", "A próxima viagem pode ser de BYD.", "Ver o sorteio", "L3-014"], ["PRÊMIOS", "Prêmio de verdade.", "Quero concorrer", "L3-015"], ["PRÊMIO DO MÊS", "Imagina dirigir um BYD novo.", "Ver o sorteio", "L3-016"], ["SUPERMERCADO", "Feira e mercado por menos.", "Ver mercados", "L3-017"], ["CINEMA", "Até 60% nas 12 maiores redes de cinema do país.", "Ver cinemas", "L3-018"], ["CINEMA", "Cinema com a família toda.", "Ver cinemas", "L3-019"], ["CINEMA", "Sessão de hoje com desconto.", "Ver cinemas", "L3-020"], ["SAÚDE", "Até 70% na Droga Raia e na Drogasil.", "Ver farmácias", "L3-021"], ["SORTEIOS", "Esse mês pode ser você.", "Ver sorteios", "L3-022"], ["IPHONE DO DIA", "Celular novo todo dia.", "Quero concorrer", "L3-023"], ["COMÉRCIO", "Relógio novo com desconto.", "Ver desconto", "L3-024"], ["CONTA DE LUZ", "O clube se paga. O prêmio é lucro.", "Cadastrar a luz", "L3-025"], ["CONTA DE LUZ", "Cadastre a luz e saia no lucro.", "Cadastrar a luz", "L3-026"], ["CONTA DE LUZ", "Até 20% de desconto na conta de luz.", "Como funciona", "L3-027"], ["EDUCAÇÃO", "Até 90% em faculdades, pós e idiomas.", "Ver faculdades", "L3-028"], ["EDUCAÇÃO", "Estudar à noite custa menos.", "Ver cursos", "L3-029"], ["EDUCAÇÃO", "Do vestibular à formatura.", "Ver faculdades", "L3-030"], ["IDIOMAS", "Inglês online por menos.", "Ver idiomas", "L3-031"], ["EDUCAÇÃO", "Mensalidade mais leve.", "Ver faculdades", "L3-032"], ["EDUCAÇÃO", "Faculdade com desconto.", "Ver todas", "L3-033"], ["SE VOCÊ GANHAR", "Ganhou? A família vibra.", "Como funciona", "L3-034"], ["RESULTADO", "Quando o número é o seu.", "Ver resultados", "L3-035"], ["PRÊMIO SEGURO", "Prêmio sem pegadinha.", "Ver regulamento", "L3-036"], ["IPHONE DO DIA", "Chegou o iPhone novo.", "Quero concorrer", "L3-037"], ["SORTEIOS", "Ganhador de verdade.", "Ver resultados", "L3-038"], ["DELIVERY", "Pediu, chegou, economizou.", "Ver restaurantes", "L3-039"], ["GASTRONOMIA", "Almoço em família.", "Ver restaurantes", "L3-040"], ["GASTRONOMIA", "Hambúrguer com os amigos.", "Ver restaurantes", "L3-041"], ["PIZZA", "Até 30% na Domino's, com o Club.", "Ver Domino's", "L3-042"], ["VINHOS", "Vinho em casa por menos.", "Ver vinhos", "L3-043"], ["DESCONTOS", "Comprou, economizou.", "Ver as marcas", "L3-044"], ["IPHONE DO DIA", "Um iPhone novo por dia.", "Quero concorrer", "L3-045"], ["IPHONE DO DIA", "Já pensou ele chegando aí?", "Ver o sorteio", "L3-046"], ["IPHONE DO DIA", "Todo dia, um iPhone novo.", "Quero concorrer", "L3-047"], ["IPHONE DO DIA", "Ganhou um iPhone!", "Ver o sorteio", "L3-048"], ["IPHONE DO DIA", "Café da manhã com iPhone novo.", "Quero concorrer", "L3-049"], ["IPHONE DO DIA", "Primeira selfie no iPhone novo.", "Quero concorrer", "L3-050"], ["LAZER", "Até 60% no Hot Park, com o Club.", "Ver parques", "L3-051"], ["LAZER", "Parque com as crianças.", "Ver parques", "L3-052"], ["LAZER", "Fim de semana de resort.", "Ver resorts", "L3-053"], ["LAZER", "Passeio de domingo.", "Ver passeios", "L3-054"], ["LAZER", "Dia de bicho de perto.", "Ver passeios", "L3-055"], ["LOJA VIRTUAL", "Eletro novo na sua casa.", "Ver lojas", "L3-056"], ["PRESENTES", "Até 30% na Giuliana Flores, com o Club.", "Ver flores", "L3-057"], ["LOJA VIRTUAL", "Seu Stanley com desconto.", "Ver Stanley", "L3-058"], ["CASA", "Cozinha nova por menos.", "Ver lojas", "L3-059"], ["LOJA VIRTUAL", "Chegou o pedido!", "Ver lojas", "L3-060"], ["ESPORTE", "Tênis de corrida com desconto.", "Ver marcas", "L3-061"], ["MODA", "Shopping de mãe e filha.", "Ver lojas", "L3-062"], ["MODA", "Até 80% na Dafiti, com o Club.", "Ver Dafiti", "L3-063"], ["MODA", "Roupa nova por menos.", "Ver lojas", "L3-064"], ["MODA", "Tênis novo por menos.", "Ver marcas", "L3-065"], ["ÓTICA", "Até 30% na Óticas Diniz, com o Club.", "Ver óticas", "L3-066"], ["PRÊMIOS", "Prêmio que brilha.", "Ver prêmios", "L3-067"], ["PRÊMIO EM OURO", "Ouro de verdade no seu nome.", "Ver prêmios", "L3-068"], ["PRÊMIO EM OURO", "Tem ouro no sorteio.", "Ver prêmios", "L3-069"], ["PRÊMIO EM OURO", "Ouro puro, prêmio real.", "Quero concorrer", "L3-070"], ["PRÊMIO EM OURO", "Ouro na mesa da família.", "Ver prêmios", "L3-071"], ["PRÊMIO EM OURO", "Imagina ter isso na mão.", "Quero concorrer", "L3-072"], ["SE VOCÊ GANHAR", "Prêmio de verdade.", "Como funciona", "L3-073"], ["DESCONTOS", "Desconto no dia a dia.", "Ver as marcas", "L3-074"], ["GASTRONOMIA", "Jantar a dois por menos.", "Ver restaurantes", "L3-075"], ["NÚMEROS DA SORTE", "Seus números estão no app.", "Ver meus números", "L3-076"], ["SAÚDE", "Sorriso em dia.", "Ver saúde", "L3-077"], ["FARMÁCIAS", "Farmácia com desconto.", "Ver farmácias", "L3-078"], ["LABORATÓRIOS", "Exame com desconto.", "Ver laboratórios", "L3-079"], ["FARMÁCIAS", "Remédio do mês mais barato.", "Ver farmácias", "L3-080"], ["SAÚDE", "Saúde em dia com o Club.", "Ver saúde", "L3-081"], ["LABORATÓRIOS", "Até 70% em exames, como no Labs A+.", "Ver laboratórios", "L3-082"], ["FARMÁCIAS", "Farmácia com a pequena junto.", "Ver farmácias", "L3-083"], ["ÓTICA", "Óculos novos para a escola.", "Ver óticas", "L3-084"], ["SERVIÇOS", "Mandar pacote custa menos.", "Ver Loggi", "L3-085"], ["SERVIÇOS", "Roupa limpa por menos.", "Ver lavanderias", "L3-086"], ["PRÊMIO DO MÊS", "Esse BYD é seu!", "Quero concorrer", "L3-087"], ["PARCEIROS", "Mostrou o app, ganhou desconto.", "Ver parceiros", "L3-088"], ["EDUCAÇÃO", "Faculdade cabe no bolso.", "Ver faculdades", "L3-089"], ["PRÊMIOS", "Presente pra quem é Club.", "Ver prêmios", "L3-090"], ["SAÚDE", "Farmácia com desconto.", "Ver farmácias", "L3-091"], ["GANHADORES", "A próxima história é sua.", "Ver resultados", "L3-092"], ["IPHONE DO DIA", "iPhone todo dia. Sério.", "Quero concorrer", "L3-093"], ["LAZER", "Bora pro parque?", "Ver parques", "L3-094"], ["SUPERMERCADO", "Compra do mês com desconto.", "Ver mercados", "L3-095"], ["PRÊMIO EM OURO", "Ouro também no sorteio.", "Ver prêmios", "L3-096"], ["CLIENTE IGREEN", "Cliente iGreen tem Club.", "Conhecer o Club", "L3-097"], ["TELEMEDICINA", "Médico 24h, por vídeo.", "Ver telemedicina", "L3-098"], ["TURISMO", "Viajar de ônibus por menos.", "Ver viagens", "L3-099"], ["RESULTADO", "Domingo é dia de resultado.", "Ver resultados", "L3-100"], ["LOTERIA FEDERAL", "Seu número na Loteria Federal.", "Como funciona", "L3-101"], ["SE VOCÊ GANHAR", "Imagina receber essa notícia.", "Como funciona", "L3-102"], ["SUPERMERCADO", "Atacarejo com desconto.", "Ver mercados", "L3-103"], ["SUPERMERCADO", "Na hora de pagar, desconto.", "Ver mercados", "L3-104"], ["SUPERMERCADO", "Feira da semana mais barata.", "Ver mercados", "L3-105"], ["TELEMEDICINA", "Dúvida de saúde? Médico por vídeo.", "Consultar agora", "L3-106"], ["TELEMEDICINA", "Passou mal de madrugada?", "Consultar agora", "L3-107"], ["TELEMEDICINA", "Médico sem sair de casa.", "Ver telemedicina", "L3-108"], ["SAÚDE", "Consultou, foi à farmácia.", "Ver saúde", "L3-109"], ["TELEMEDICINA", "Consulta no intervalo.", "Consultar agora", "L3-110"], ["TURISMO", "Viajar custa menos.", "Ver viagens", "L3-111"], ["HOTÉIS", "Hotel com desconto.", "Ver hotéis", "L3-112"], ["TURISMO", "Até 20% na Buser, com o Club.", "Ver passagens", "L3-113"], ["TURISMO", "Férias na praia por menos.", "Ver viagens", "L3-114"]];
-const N = B.length, lote = i => i < 6 ? 1 : i < 16 ? 2 : 3;
+const N = B.length;
+// setor de cada banner, pelo tema (kicker) dele
+const SETORES = [
+  ['Sorteios e prêmios', 'PRÊMIO DO DIA|PRÊMIO DO DOMINGO|PRÊMIO DO MÊS|PRÊMIO EM OURO|PRÊMIO SEGURO|PRÊMIOS|IPHONE DO DIA|SE VOCÊ GANHAR|RESULTADO|GANHADORES|LOTERIA FEDERAL|SORTEIOS|NÚMEROS DA SORTE'],
+  ['Saúde', 'SAÚDE|TELEMEDICINA|FARMÁCIAS|LABORATÓRIOS|ÓTICA|SUPLEMENTOS'],
+  ['Lazer e viagem', 'LAZER|CINEMA|TURISMO|HOTÉIS'],
+  ['Compras e serviços', 'LOJA VIRTUAL|CASA|PRESENTES|COMÉRCIO|SERVIÇOS|DESCONTOS|PARCEIROS|PET'],
+  ['Mercado e comida', 'SUPERMERCADO|GASTRONOMIA|DELIVERY|PIZZA|VINHOS'],
+  ['Club e conta de luz', 'CONTA DE LUZ|CLIENTE IGREEN|CLUB+|CUPONS|MISSÃO DA SEMANA|PREMIUM'],
+  ['Beleza e moda', 'BELEZA|ESTÉTICA|MODA|ESPORTE'],
+  ['Educação', 'EDUCAÇÃO|IDIOMAS'],
+  ['Carro', 'AUTOMOTIVO|COMBUSTÍVEL']
+].map(([nome, temas]) => ({ nome, temas: temas.split('|') }));
+const SET = B.map(b => SETORES.findIndex(s => s.temas.includes(b[0])) + 1);   // 1..9 (0 = sem setor)
+const setor = i => SET[i] ? SETORES[SET[i] - 1].nome : '';
 const $ = id => document.getElementById(id);
 const pad = n => String(n).padStart(3, '0');
 const src = i => 'img/banners/b' + pad(i + 1) + '.webp';
@@ -349,7 +357,7 @@ $('tot').textContent = N;
 const frag = document.createDocumentFragment();
 B.forEach((b, i) => {
   const t = document.createElement('button');
-  t.dataset.i = i; t.dataset.l = lote(i);
+  t.dataset.i = i; t.dataset.l = SET[i];
   t.setAttribute('aria-label', 'Banner ' + (i + 1) + ': ' + b[1]);
   t.innerHTML = '<img src="img/mini/m' + pad(i + 1) + '.webp" alt="" width="132" height="66" loading="lazy" decoding="async"><span>' + pad(i + 1) + '</span>';
   frag.appendChild(t);
@@ -384,7 +392,7 @@ function texto(i) {
   const b = B[i], inf = $('info');
   $('num').textContent = pad(i + 1);
   $('ik').textContent = b[0]; $('ifr').textContent = b[1]; $('icta').textContent = b[2] + ' →';
-  $('inome').textContent = (lote(i) === 3 ? 'Lote 3 · ' : 'Lote ' + lote(i) + ' · ') + b[3];
+  $('inome').textContent = setor(i) + ' · ' + b[3];
   inf.classList.remove('troca'); void inf.offsetWidth; inf.classList.add('troca');
   $('pagn').textContent = (lista.indexOf(i) + 1) + ' / ' + lista.length;
   document.querySelectorAll('#tiras button[aria-current]').forEach(t => t.removeAttribute('aria-current'));
@@ -440,7 +448,7 @@ function preencheZoom(anima) {
   const b = B[atual];
   zimg.src = grande(atual); zimg.alt = b[1];
   $('zk').textContent = b[0]; $('zfr').textContent = b[1];
-  $('zmeta').textContent = pad(atual + 1) + ' / ' + N + ' · ' + b[2] + ' · ' + (lote(atual) === 3 ? 'Lote 3 · ' : 'Lote ' + lote(atual) + ' · ') + b[3];
+  $('zmeta').textContent = pad(atual + 1) + ' / ' + N + ' · ' + b[2] + ' · ' + setor(atual) + ' · ' + b[3];
   if (anima && !reduz) { zfig.classList.remove('troca'); void zfig.offsetWidth; zfig.classList.add('troca'); }
   const k = lista.indexOf(atual); [1, -1].forEach(d => { new Image().src = grande(lista[(k + d + lista.length) % lista.length]); });
 }
@@ -450,12 +458,14 @@ zoom.addEventListener('click', e => { if (e.target === zoom || e.target.classLis
 $('zprox').onclick = () => { passo(1); preencheZoom(true); };
 $('zant').onclick = () => { passo(-1); preencheZoom(true); };
 
-// ---------- filtros ----------
+// ---------- filtros por setor ----------
+$('filtros').innerHTML = '<button data-l="0" aria-pressed="true">Todos<em>' + N + '</em></button>' +
+  SETORES.map((s, k) => '<button data-l="' + (k + 1) + '" aria-pressed="false">' + s.nome + '<em>' + SET.filter(x => x === k + 1).length + '</em></button>').join('');
 $('filtros').addEventListener('click', e => {
   const b = e.target.closest('button'); if (!b) return;
   filtro = +b.dataset.l;
   $('filtros').querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b));
-  lista = B.map((_, i) => i).filter(i => !filtro || lote(i) === filtro);
+  lista = B.map((_, i) => i).filter(i => !filtro || SET[i] === filtro);
   document.querySelectorAll('#tiras button').forEach(t => t.hidden = filtro && +t.dataset.l !== filtro);
   $('tiras').scrollLeft = 0;
   const alvo = lista.includes(atual) ? atual : lista[0]; monta(); atual = -1; ir(alvo); tour('filtro');
@@ -478,7 +488,7 @@ addEventListener('resize', escala); escala();
 const PASSOS = [
   { alvo: () => vit, t: 'Passe os banners', d: 'Arraste o banner para o lado ou use o botão Próximo para ver o seguinte.', acao: 'troca' },
   { alvo: () => vit, t: 'Clique para ampliar', d: 'Clique no banner: ele abre grande, no tamanho do Figma. Para fechar, use o × ou a tecla Esc.', acao: 'amplia' },
-  { alvo: () => $('filtros'), t: 'Filtre por lote', d: 'Escolha Lote 1, 2 ou 3 para ver só os banners daquele lote.', acao: 'filtro' }
+  { alvo: () => $('filtros'), t: 'Filtre por setor', d: 'Escolha um setor, como Saúde ou Lazer e viagem, para ver só os banners dele.', acao: 'filtro' }
 ];
 const tourEl = $('tour'), foco = $('tour-foco'), tip = $('tour-tip');
 let pt = -1, rqT = 0;
